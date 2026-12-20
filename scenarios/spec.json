@@ -1,0 +1,643 @@
+{
+ "version": 1,
+ "frozen": "2026-12-20",
+ "note": "Closures are drawn at random per clinic with pClose in each listed county; real per-clinic closure lists were not public. Patients are simulated. Clinics, chairs, owners and locations are real (CMS 2026-10-22).",
+ "defaults": {
+  "days": 5,
+  "patientsPerStation": 4,
+  "evacuatedFrac": [
+   0.1,
+   0.3
+  ],
+  "rideMix": {
+   "own_car": 0.45,
+   "family": 0.25,
+   "paratransit": 0.2,
+   "none": 0.1
+  },
+  "landlineFrac": 0.2,
+  "answerProb": [
+   0.4,
+   0.8
+  ],
+  "contactProb": 0.5,
+  "selfDirectProb": 0.5,
+  "clinicAnswerProb": 0.7,
+  "offerFactor": [
+   0.4,
+   1.0
+  ],
+  "lateShiftAddProb": 0.5,
+  "candidateRadiusKm": 160
+ },
+ "scenarios": [
+  {
+   "id": "T1",
+   "split": "tune",
+   "event": "Hurricane Laura 2020, Lake Charles LA",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL132020_Laura.pdf",
+   "areas": [
+    {
+     "state": "LA",
+     "county": "CALCASIEU",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "JEFFERSON DAVIS",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "BEAUREGARD",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "VERMILION",
+     "pClose": 0.15
+    },
+    {
+     "state": "LA",
+     "county": "LAFAYETTE",
+     "pClose": 0.15
+    }
+   ],
+   "seed": 1000
+  },
+  {
+   "id": "T2",
+   "split": "tune",
+   "event": "Hurricane Milton 2024, Tampa Bay FL",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL142024_Milton.pdf",
+   "areas": [
+    {
+     "state": "FL",
+     "county": "PINELLAS",
+     "pClose": 0.35
+    },
+    {
+     "state": "FL",
+     "county": "HILLSBOROUGH",
+     "pClose": 0.35
+    },
+    {
+     "state": "FL",
+     "county": "SARASOTA",
+     "pClose": 0.5
+    },
+    {
+     "state": "FL",
+     "county": "MANATEE",
+     "pClose": 0.5
+    },
+    {
+     "state": "FL",
+     "county": "PASCO",
+     "pClose": 0.1
+    },
+    {
+     "state": "FL",
+     "county": "POLK",
+     "pClose": 0.1
+    }
+   ],
+   "seed": 8919
+  },
+  {
+   "id": "T3",
+   "split": "tune",
+   "event": "Hurricane Laura 2020 (second draw)",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL132020_Laura.pdf",
+   "areas": [
+    {
+     "state": "LA",
+     "county": "CALCASIEU",
+     "pClose": 0.7
+    },
+    {
+     "state": "LA",
+     "county": "JEFFERSON DAVIS",
+     "pClose": 0.7
+    },
+    {
+     "state": "LA",
+     "county": "BEAUREGARD",
+     "pClose": 0.7
+    },
+    {
+     "state": "LA",
+     "county": "VERMILION",
+     "pClose": 0.25
+    },
+    {
+     "state": "LA",
+     "county": "LAFAYETTE",
+     "pClose": 0.25
+    }
+   ],
+   "seed": 16838
+  },
+  {
+   "id": "T4",
+   "split": "tune",
+   "event": "Hurricane Milton 2024 (second draw)",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL142024_Milton.pdf",
+   "areas": [
+    {
+     "state": "FL",
+     "county": "PINELLAS",
+     "pClose": 0.25
+    },
+    {
+     "state": "FL",
+     "county": "HILLSBOROUGH",
+     "pClose": 0.25
+    },
+    {
+     "state": "FL",
+     "county": "SARASOTA",
+     "pClose": 0.6
+    },
+    {
+     "state": "FL",
+     "county": "MANATEE",
+     "pClose": 0.6
+    }
+   ],
+   "seed": 24757
+  },
+  {
+   "id": "T5",
+   "split": "tune",
+   "event": "Hurricane Ida 2021, southeast Louisiana",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL092021_Ida.pdf",
+   "areas": [
+    {
+     "state": "LA",
+     "county": "TERREBONNE",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "LAFOURCHE",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "ST JOHN THE BAPTIST",
+     "pClose": 0.8
+    },
+    {
+     "state": "LA",
+     "county": "JEFFERSON",
+     "pClose": 0.3
+    },
+    {
+     "state": "LA",
+     "county": "ORLEANS",
+     "pClose": 0.25
+    }
+   ],
+   "seed": 32676
+  },
+  {
+   "id": "H1",
+   "split": "heldout",
+   "event": "Hurricane Harvey 2017, Houston",
+   "reference": "https://www.healio.com/news/nephrology/20180227/harvey-pushes-dialysis-staff-to-the-edge",
+   "areas": [
+    {
+     "state": "TX",
+     "county": "HARRIS",
+     "pClose": 0.45
+    },
+    {
+     "state": "TX",
+     "county": "FORT BEND",
+     "pClose": 0.4
+    },
+    {
+     "state": "TX",
+     "county": "GALVESTON",
+     "pClose": 0.4
+    },
+    {
+     "state": "TX",
+     "county": "BRAZORIA",
+     "pClose": 0.35
+    },
+    {
+     "state": "TX",
+     "county": "MONTGOMERY",
+     "pClose": 0.3
+    },
+    {
+     "state": "TX",
+     "county": "JEFFERSON",
+     "pClose": 0.3
+    },
+    {
+     "state": "TX",
+     "county": "ORANGE",
+     "pClose": 0.3
+    }
+   ],
+   "seed": 40595
+  },
+  {
+   "id": "H2",
+   "split": "heldout",
+   "event": "Hurricane Beryl 2024, Houston power loss",
+   "reference": "https://communityimpact.com/houston/bay-area/health-care/2024/07/12/houston-hospitals-navigate-ongoing-outages-as-patient-demand-increases",
+   "areas": [
+    {
+     "state": "TX",
+     "county": "HARRIS",
+     "pClose": 0.3
+    },
+    {
+     "state": "TX",
+     "county": "FORT BEND",
+     "pClose": 0.35
+    },
+    {
+     "state": "TX",
+     "county": "GALVESTON",
+     "pClose": 0.35
+    },
+    {
+     "state": "TX",
+     "county": "BRAZORIA",
+     "pClose": 0.35
+    },
+    {
+     "state": "TX",
+     "county": "MONTGOMERY",
+     "pClose": 0.25
+    }
+   ],
+   "seed": 48514
+  },
+  {
+   "id": "H3",
+   "split": "heldout",
+   "event": "Hurricane Helene 2024, western North Carolina",
+   "reference": "https://www.northcarolinahealthnews.org/2024/10/04/dialysis-challenges-after-helene/",
+   "areas": [
+    {
+     "state": "NC",
+     "county": "BUNCOMBE",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "HENDERSON",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "HAYWOOD",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "MCDOWELL",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "MITCHELL",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "WATAUGA",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "RUTHERFORD",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "TRANSYLVANIA",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "BURKE",
+     "pClose": 0.2
+    },
+    {
+     "state": "NC",
+     "county": "CALDWELL",
+     "pClose": 0.2
+    }
+   ],
+   "seed": 56433,
+   "answerProb": [
+    0.25,
+    0.5
+   ]
+  },
+  {
+   "id": "H4",
+   "split": "heldout",
+   "event": "Hurricane Helene 2024, Georgia",
+   "reference": "https://davita.mediaroom.com/protecting-patients-when-natural-disasters-hit-our-communities",
+   "areas": [
+    {
+     "state": "GA",
+     "county": "RICHMOND",
+     "pClose": 0.5
+    },
+    {
+     "state": "GA",
+     "county": "COLUMBIA",
+     "pClose": 0.5
+    },
+    {
+     "state": "GA",
+     "county": "LAURENS",
+     "pClose": 0.6
+    },
+    {
+     "state": "GA",
+     "county": "COFFEE",
+     "pClose": 0.6
+    },
+    {
+     "state": "GA",
+     "county": "LOWNDES",
+     "pClose": 0.6
+    }
+   ],
+   "seed": 64352
+  },
+  {
+   "id": "H5",
+   "split": "heldout",
+   "event": "Hurricane Ian 2022, southwest Florida",
+   "reference": "https://www.healio.com/news/nephrology/20221003/dialysis-providers-assess-damage-from-hurricane-ian",
+   "areas": [
+    {
+     "state": "FL",
+     "county": "LEE",
+     "pClose": 0.7
+    },
+    {
+     "state": "FL",
+     "county": "CHARLOTTE",
+     "pClose": 0.7
+    },
+    {
+     "state": "FL",
+     "county": "COLLIER",
+     "pClose": 0.4
+    },
+    {
+     "state": "FL",
+     "county": "SARASOTA",
+     "pClose": 0.3
+    }
+   ],
+   "seed": 72271
+  },
+  {
+   "id": "H6",
+   "split": "heldout",
+   "event": "Hurricane Sandy 2012, New York and New Jersey",
+   "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4527030",
+   "areas": [
+    {
+     "state": "NY",
+     "county": "NEW YORK",
+     "pClose": 0.3
+    },
+    {
+     "state": "NY",
+     "county": "RICHMOND",
+     "pClose": 0.3
+    },
+    {
+     "state": "NY",
+     "county": "KINGS",
+     "pClose": 0.15
+    },
+    {
+     "state": "NY",
+     "county": "QUEENS",
+     "pClose": 0.15
+    },
+    {
+     "state": "NJ",
+     "county": "OCEAN",
+     "pClose": 0.4
+    },
+    {
+     "state": "NJ",
+     "county": "MONMOUTH",
+     "pClose": 0.4
+    },
+    {
+     "state": "NJ",
+     "county": "HUDSON",
+     "pClose": 0.3
+    }
+   ],
+   "seed": 80190
+  },
+  {
+   "id": "H7",
+   "split": "heldout",
+   "event": "Hurricane Maria 2017, Puerto Rico",
+   "reference": "https://www.cms.gov/newsroom/press-releases/care-dialysis-patients-key-focus-hurricane-maria-response-efforts-puerto-rico",
+   "areas": [
+    {
+     "state": "PR",
+     "county": "*",
+     "pClose": 0.5
+    }
+   ],
+   "seed": 88109,
+   "answerProb": [
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "id": "H8",
+   "split": "heldout",
+   "event": "Texas freeze 2021, Austin",
+   "reference": "https://www.texastribune.org/2021/02/18/texas-power-outage-dialysis/",
+   "areas": [
+    {
+     "state": "TX",
+     "county": "TRAVIS",
+     "pClose": 0.5
+    },
+    {
+     "state": "TX",
+     "county": "WILLIAMSON",
+     "pClose": 0.5
+    },
+    {
+     "state": "TX",
+     "county": "HAYS",
+     "pClose": 0.5
+    }
+   ],
+   "seed": 96028
+  },
+  {
+   "id": "H9",
+   "split": "heldout",
+   "event": "Texas freeze 2021, Dallas and Fort Worth",
+   "reference": "https://www.kut.org/health/2022-11-17/texas-dialysis-patients-hope-new-state-law-keeps-centers-open-during-major-weather-events",
+   "areas": [
+    {
+     "state": "TX",
+     "county": "DALLAS",
+     "pClose": 0.4
+    },
+    {
+     "state": "TX",
+     "county": "TARRANT",
+     "pClose": 0.4
+    }
+   ],
+   "seed": 103947
+  },
+  {
+   "id": "H10",
+   "split": "heldout",
+   "event": "Hurricane Michael 2018, Florida Panhandle",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL142018_Michael.pdf",
+   "areas": [
+    {
+     "state": "FL",
+     "county": "BAY",
+     "pClose": 0.9
+    },
+    {
+     "state": "FL",
+     "county": "GULF",
+     "pClose": 0.9
+    },
+    {
+     "state": "FL",
+     "county": "JACKSON",
+     "pClose": 0.9
+    }
+   ],
+   "seed": 111866
+  },
+  {
+   "id": "H11",
+   "split": "heldout",
+   "event": "Hurricane Florence 2018, North Carolina coast",
+   "reference": "https://www.nhc.noaa.gov/data/tcr/AL062018_Florence.pdf",
+   "areas": [
+    {
+     "state": "NC",
+     "county": "NEW HANOVER",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "BRUNSWICK",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "ONSLOW",
+     "pClose": 0.6
+    },
+    {
+     "state": "NC",
+     "county": "PENDER",
+     "pClose": 0.6
+    }
+   ],
+   "seed": 119785
+  },
+  {
+   "id": "H12",
+   "split": "heldout",
+   "event": "Hurricane Katrina 2005, Mississippi coast",
+   "reference": "https://pubmed.ncbi.nlm.nih.gov/19212421/",
+   "areas": [
+    {
+     "state": "MS",
+     "county": "HARRISON",
+     "pClose": 0.8
+    },
+    {
+     "state": "MS",
+     "county": "HANCOCK",
+     "pClose": 0.8
+    },
+    {
+     "state": "MS",
+     "county": "JACKSON",
+     "pClose": 0.8
+    }
+   ],
+   "seed": 127704
+  },
+  {
+   "id": "H13",
+   "split": "heldout",
+   "event": "Eaton fire 2025, Los Angeles County",
+   "reference": "https://davita.com/newsroom/press-releases/center-updates-during-january-2025-wildfires/",
+   "areas": [
+    {
+     "state": "CA",
+     "county": "LOS ANGELES",
+     "pClose": 0.03
+    }
+   ],
+   "seed": 135623
+  },
+  {
+   "id": "H14",
+   "split": "heldout",
+   "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+   "reference": "https://www.nhc.noaa.gov/",
+   "areas": [
+    {
+     "state": "SC",
+     "county": "CHARLESTON",
+     "pClose": 0.6
+    },
+    {
+     "state": "SC",
+     "county": "HORRY",
+     "pClose": 0.4
+    }
+   ],
+   "seed": 143542
+  },
+  {
+   "id": "H15",
+   "split": "heldout",
+   "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+   "reference": "https://www.healio.com/news/nephrology/20180227/harvey-pushes-dialysis-staff-to-the-edge",
+   "areas": [
+    {
+     "state": "TX",
+     "county": "JEFFERSON",
+     "pClose": 0.8
+    },
+    {
+     "state": "TX",
+     "county": "ORANGE",
+     "pClose": 0.8
+    }
+   ],
+   "seed": 151461
+  }
+ ]
+}

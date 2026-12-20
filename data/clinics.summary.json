@@ -1,0 +1,8 @@
+{
+  "source": "CMS Dialysis Facility Listing by Facility (2026-10-22) + Census 2024 ZCTA Gazetteer",
+  "rowsRead": 7471,
+  "keptInCenterHemodialysis": 6932,
+  "droppedNotInCenter": 512,
+  "droppedZipNotFound": 27,
+  "stations": 130489
+}

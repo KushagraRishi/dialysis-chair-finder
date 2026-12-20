@@ -1,0 +1,30 @@
+{
+  "name": "dialysis-chair-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A phone agent that finds dialysis patients a confirmed chair at an open clinic when a disaster closes theirs.",
+  "license": "MIT",
+  "author": "Kushagra Chaudhary",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:data": "tsx scripts/build-data.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "tsx scripts/run-eval.ts",
+    "start": "tsx src/server/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "twilio": "^6.4.1",
+    "ws": "^8.23.4"
+  }
+}
