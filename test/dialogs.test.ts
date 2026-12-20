@@ -79,7 +79,7 @@ describe("patient call", () => {
     const r = await talk(d, ["yes", "no", "home", "I drive"]);
     expect(r.end).toBe("held for call back");
     expect(d.result.held).toBe(true);
-    expect(r.said.at(-1)).toContain("low potassium");
+    expect(r.said.at(-1)).toContain("emergency kidney diet your care team gave you");
   });
   it("hands off when no chair can be found", async () => {
     const { b, log } = backend([null]);

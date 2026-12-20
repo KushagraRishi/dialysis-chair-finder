@@ -94,3 +94,13 @@ describe("place and identity", () => {
   it.each(["at my sister's", "a shelter", "Houston"])("hears not home in %j", (t) => expect(saysHome(t)).toBe(false));
   it.each(["wrong number", "she's not here", "this is her daughter", "I'm his wife"])("hears someone else in %j", (t) => expect(saysWrongPerson(t)).toBe(true));
 });
+
+import { speakName } from "../src/voice/words.js";
+describe("clinic names said out loud", () => {
+  it.each([
+    ["FMCNA - CENTRAL LAKE CHARLES DX", "Fresenius Central Lake Charles Dialysis"],
+    ["DAVITA LAKE CHARLES SOUTHWEST DIALYSIS", "DaVita Lake Charles Southwest Dialysis"],
+    ["ST. JOHN DIAL CTR, LLC", "Saint John Dialysis Center"],
+    ["UNIVERSITY OF TEXAS DIALYSIS", "University of Texas Dialysis"],
+  ])("%s", (raw, said) => expect(speakName(raw)).toBe(said));
+});

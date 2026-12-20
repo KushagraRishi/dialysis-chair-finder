@@ -14,7 +14,10 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "eval": "tsx scripts/run-eval.ts",
-    "start": "tsx src/server/main.ts"
+    "start": "tsx src/server/main.ts",
+    "check:claims": "tsx scripts/check-claims.ts",
+    "drill": "tsx scripts/drill.ts",
+    "talk": "tsx scripts/talk.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

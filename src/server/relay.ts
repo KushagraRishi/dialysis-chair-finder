@@ -3,6 +3,7 @@
 // and finally {type:"end"}. Message shapes follow twilio.com/docs/voice/conversationrelay/websocket-messages.
 import { CallbackDialog, ClinicDialog, PatientDialog, type Extractor, type Turn } from "../voice/dialogs.js";
 import type { Campaign } from "./campaign.js";
+import { speakName } from "../voice/words.js";
 
 export interface RelayIn {
   type: string;
@@ -42,7 +43,7 @@ export class RelaySession {
       const p = campaign.ctx.byId.get(id);
       if (!p) throw new Error(`unknown patient ${id}`);
       const home = campaign.clinic(p.homeClinic);
-      return new PatientDialog({ firstName: campaign.firstName(p), clinicName: home.name.toLowerCase().replace(/\b\w/g, (m) => m.toUpperCase()) }, campaign.patientBackend(id), extractor);
+      return new PatientDialog({ firstName: campaign.firstName(p), clinicName: speakName(home.name) }, campaign.patientBackend(id), extractor);
     }
     if (kind === "callback") {
       const p = campaign.ctx.byId.get(id);

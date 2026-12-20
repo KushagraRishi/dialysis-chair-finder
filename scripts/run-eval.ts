@@ -10,7 +10,7 @@ const spec = JSON.parse(readFileSync("scenarios/spec.json", "utf8"));
 const held = spec.scenarios.filter((s: any) => s.split === "heldout");
 const ARMS = allArms().map((a) => a.name);
 
-interface Cell { scenario: string; event: string; replicate: number; arm: string; patients: number; onTime: number; overCapacitySlots: number; ledgerOver: number; unreached: number; reachAllMinute: number | null; rides: number; travelMedianKm: number | null }
+interface Cell { scenario: string; event: string; replicate: number; arm: string; patients: number; onTime: number; overCapacitySlots: number; overCapacityFromBookings: number; ledgerOver: number; unreached: number; reachAllMinute: number | null; rides: number; travelMedianKm: number | null }
 
 function runSetting(label: string, overrides: Partial<Defaults>, staffCallsPerHour: number, replicates: number): Cell[] {
   const cells: Cell[] = [];
@@ -18,7 +18,7 @@ function runSetting(label: string, overrides: Partial<Defaults>, staffCallsPerHo
     const w = buildWorld(sc, spec.defaults, clinics, overrides, rep);
     for (const arm of allArms()) {
       const r = simulate(w, arm, { ...DEFAULT_CALLERS, staffCallsPerHour });
-      cells.push({ scenario: sc.id, event: sc.event, replicate: rep, arm: arm.name, patients: r.patients, onTime: r.onTime, overCapacitySlots: r.overCapacitySlots, ledgerOver: r.ledgerOver, unreached: r.unreached, reachAllMinute: r.reachAllMinute, rides: r.ridesBooked, travelMedianKm: r.travelMedianKm });
+      cells.push({ scenario: sc.id, event: sc.event, replicate: rep, arm: arm.name, patients: r.patients, onTime: r.onTime, overCapacitySlots: r.overCapacitySlots, overCapacityFromBookings: r.overCapacityFromBookings, ledgerOver: r.ledgerOver, unreached: r.unreached, reachAllMinute: r.reachAllMinute, rides: r.ridesBooked, travelMedianKm: r.travelMedianKm });
     }
     process.stderr.write(`${label} ${sc.id}.${rep} done\n`);
   }
@@ -65,6 +65,8 @@ function summarize(label: string, cells: Cell[]) {
     oursMinusB4CI95: ci(dB4),
     oursLedgerOver: cells.filter((c) => c.arm === ours).reduce((s, c) => s + c.ledgerOver, 0),
     oursOverCapacitySlots: cells.filter((c) => c.arm === ours).reduce((s, c) => s + c.overCapacitySlots, 0),
+    overCapacitySlotsByArm: Object.fromEntries(ARMS.map((a) => [a, cells.filter((c) => c.arm === a).reduce((s, c) => s + c.overCapacitySlots, 0)])),
+    overCapacityFromBookingsByArm: Object.fromEntries(ARMS.map((a) => [a, cells.filter((c) => c.arm === a).reduce((s, c) => s + c.overCapacityFromBookings, 0)])),
     nearestOpenRates: { B1: rates[ARMS[0]!], B4: rates[b4] },
     perScenario,
   };
@@ -86,6 +88,8 @@ const lines = [
   `  OURS minus best of B1 to B3 (${m.bestBaseline}): ${pct(m.oursMinusBest)} points, 95% range ${pct(m.oursMinusBestCI95[0])} to ${pct(m.oursMinusBestCI95[1])}`,
   `  OURS minus B4 (calls alone): ${pct(m.oursMinusB4)} points, 95% range ${pct(m.oursMinusB4CI95[0])} to ${pct(m.oursMinusB4CI95[1])}`,
   `  OURS bookings over confirmed chairs: ${m.oursLedgerOver}`,
+  `  Slots where booked patients alone exceeded real chairs: ${ARMS.map((a) => `${a.split(" ")[0]} ${m.overCapacityFromBookingsByArm[a]}`).join(", ")}`,
+  `  Slots where more people came than chairs (walk-ins included): ${ARMS.map((a) => `${a.split(" ")[0]} ${m.overCapacitySlotsByArm[a]}`).join(", ")}`,
   ...out.sweeps.map((s: any) => `  sweep ${s.label}: OURS ${pct(s.rates[ARMS[4]!])}%, best baseline ${pct(s.rates[s.bestBaseline])}%, gap ${pct(s.oursMinusBest)} (${pct(s.oursMinusBestCI95[0])} to ${pct(s.oursMinusBestCI95[1])}), vs B4 ${pct(s.oursMinusB4)}`),
 ];
 writeFileSync("results/heldout.txt", lines.join("\n") + "\n");

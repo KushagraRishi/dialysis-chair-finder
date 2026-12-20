@@ -50,7 +50,10 @@ export interface RunResult {
   patients: number;
   onTime: number;
   onTimeRate: number;
+  /** Slots where more people came than the clinic had chairs (walk-ins included). */
   overCapacitySlots: number;
+  /** Slots where patients booked by the arm, alone, were more than the clinic's real chairs. */
+  overCapacityFromBookings: number;
   ledgerOver: number;
   unreached: number;
   reachAllMinute: number | null;
@@ -207,7 +210,7 @@ export function simulate(world: World, arm: Arm, callers: CallerModel = DEFAULT_
       if (heard) told.set(p.id, { ...a, toldAt: end });
     }
   }
-  const { outcomes: res, overSlots } = resolveTreatment(world, told, reachedAt);
+  const { outcomes: res, overSlots, overBooked } = resolveTreatment(world, told, reachedAt);
   const audit = ledger.audit();
   const treated = res.filter((o) => o.travelKm !== null).map((o) => o.travelKm!).sort((a, b) => a - b);
   const q = (x: number) => (treated.length ? treated[Math.min(treated.length - 1, Math.floor(x * treated.length))]! : null);
@@ -219,6 +222,7 @@ export function simulate(world: World, arm: Arm, callers: CallerModel = DEFAULT_
     onTime,
     onTimeRate: onTime / world.patients.length,
     overCapacitySlots: overSlots,
+    overCapacityFromBookings: overBooked,
     ledgerOver: audit.over,
     unreached: world.patients.length - reachedAt.size,
     reachAllMinute: reachAll,
@@ -239,8 +243,9 @@ function resolveTreatment(
   world: World,
   told: Map<string, Assignment>,
   reachedAt: Map<string, number>,
-): { outcomes: PatientOutcome[]; overSlots: number } {
+): { outcomes: PatientOutcome[]; overSlots: number; overBooked: number } {
   let overSlots = 0;
+  let overBooked = 0;
   const out = new Map<string, PatientOutcome>();
   type Arrival = { p: Patient; reserved: boolean; waited: number };
   const arrivals = new Map<string, Arrival[]>(); // key ccn|day|shift
@@ -285,6 +290,7 @@ function resolveTreatment(
         if (!list || list.length === 0) continue;
         const cap = world.truth.get(c.ccn)!.extra[d]?.[s] ?? 0;
         if (list.length > cap) overSlots++;
+        if (list.filter((a) => a.reserved && a.waited === 0).length > cap) overBooked++;
         list.sort((a, b) => Number(b.waited > 0) - Number(a.waited > 0) || Number(b.reserved) - Number(a.reserved));
         list.forEach((a, i) => {
           if (i < cap) {
@@ -299,5 +305,5 @@ function resolveTreatment(
           }
         });
       }
-  return { outcomes: world.patients.map((p) => out.get(p.id)!), overSlots };
+  return { outcomes: world.patients.map((p) => out.get(p.id)!), overSlots, overBooked };
 }

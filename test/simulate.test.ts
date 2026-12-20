@@ -62,3 +62,14 @@ describe("simulation", () => {
     expect(results[3]!.ridesBooked).toBe(0);
   });
 });
+
+describe("capacity", () => {
+  it("arms that book from the ledger never send more booked patients than a slot's real chairs", () => {
+    for (const id of ["T1", "T3", "T5"]) {
+      const w = buildWorld(spec.scenarios.find((s: any) => s.id === id), spec.defaults, clinics);
+      const r = allArms();
+      expect(simulate(w, r[2]!).overCapacityFromBookings).toBe(0);
+      expect(simulate(w, r[4]!).overCapacityFromBookings).toBe(0);
+    }
+  }, 60000);
+});

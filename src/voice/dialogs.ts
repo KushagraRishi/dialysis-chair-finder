@@ -50,7 +50,7 @@ export interface PatientResult {
   escalated: string | null;
 }
 
-const DIET = "Until then, keep to your emergency kidney diet: small amounts of fluid, low salt, and low potassium.";
+const DIET = "Until then, follow the emergency kidney diet your care team gave you.";
 
 export class PatientDialog {
   state: PatientState = "identity";
