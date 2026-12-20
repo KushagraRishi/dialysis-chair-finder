@@ -25,7 +25,9 @@ Anything it cannot handle goes to a person. If a patient says "chest pain", "can
 
 A language model never decides who gets a chair. Twilio turns speech into text and text into speech, and the rules in `src/engine` decide.
 
-**Twilio parts used:** outbound Voice calls with answering machine detection and status callbacks, TwiML `<Connect><ConversationRelay>`, the ConversationRelay WebSocket (speech, keypad digits and interruptions), `<Dial>` to transfer to a person, and request signature checks on every webhook.
+**Claude as a second ear.** Fixed parsers read most answers ("my son drives me", "four, two and six"). When they cannot read a free answer, such as "Earl from church picks me up" or "a handful first thing and a bunch late in the day", Claude (`claude-opus-5-5` at low effort, with a JSON schema) turns it into one field: a ride type or a shift count. It never sees the chair ledger, returns nothing when unsure, and a slow or failed reply only makes the agent ask again. Clinic numbers are still read back and stored only after the nurse says yes. It is on when an Anthropic credential is set (`ANTHROPIC_API_KEY`, or `ant auth login` plus `CLAUDE_HELPER=on`) and off with `CLAUDE_HELPER=off`. Code: `src/voice/llm.ts`; tests: `test/llm.test.ts`.
+
+**Twilio parts used:** outbound Voice calls with answering machine detection and status callbacks, TwiML `<Connect><ConversationRelay>`, the ConversationRelay WebSocket (speech, keypad digits and interruptions), `<Dial>` to transfer to a person, and request signature checks on every webhook. **AI model:** Claude, through the Anthropic SDK, for free answers the rules miss.
 
 ## Does it work? The held-out test
 

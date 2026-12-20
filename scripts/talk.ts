@@ -7,6 +7,7 @@ import { buildWorld } from "../src/sim/scenario.js";
 import { Campaign } from "../src/server/campaign.js";
 import { RelaySession } from "../src/server/relay.js";
 import { deadlineDay } from "../src/sim/time.js";
+import { claudeExtractor, helperWanted } from "../src/voice/llm.js";
 
 const kind = process.argv[2] === "clinic" ? "clinic" : "patient";
 const clinics = JSON.parse(readFileSync("data/clinics.json", "utf8"));
@@ -18,7 +19,7 @@ let ended = false;
 const s = new RelaySession(c, (m) => {
   if (m.type === "text") console.log(`\nAGENT: ${m.token}`);
   else { ended = true; console.log(`\n[call ended: ${m.handoffData}]`); }
-});
+}, helperWanted(process.env) ? claudeExtractor({ model: process.env.CLAUDE_MODEL || undefined }) : {});
 console.log(`\nAGENT: ${RelaySession.greetingFor(c, kind, who)}`);
 await s.handle(JSON.stringify({ type: "setup", callSid: "TALK", customParameters: { kind, id: who } }));
 const rl = createInterface({ input: process.stdin, output: process.stdout, terminal: false });

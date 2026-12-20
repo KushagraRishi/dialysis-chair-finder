@@ -6,6 +6,7 @@ import { buildWorld } from "../sim/scenario.js";
 import { Campaign } from "./campaign.js";
 import { createApp, type Config, type Dialer } from "./app.js";
 import { loadZcta } from "./zcta.js";
+import { claudeExtractor, helperWanted, DEFAULT_MODEL } from "../voice/llm.js";
 
 const env = process.env;
 const clinics = JSON.parse(readFileSync("data/clinics.json", "utf8"));
@@ -31,7 +32,10 @@ const cfg: Config = {
   twilio: haveTwilio
     ? { accountSid: env.TWILIO_ACCOUNT_SID!, authToken: env.TWILIO_AUTH_TOKEN!, from: env.TWILIO_FROM!, phonebook, handoffPhone: env.HANDOFF_PHONE, validate: env.VALIDATE_TWILIO !== "false" }
     : undefined,
+  // Claude reads free answers the fixed parsers cannot (see src/voice/llm.ts). It never assigns a chair.
+  extractor: helperWanted(env) ? claudeExtractor({ model: env.CLAUDE_MODEL || DEFAULT_MODEL }) : undefined,
 };
+console.log(cfg.extractor ? `Claude helper on (${env.CLAUDE_MODEL || DEFAULT_MODEL})` : "Claude helper off: fixed parsers only");
 
 let dialer: Dialer | undefined;
 if (haveTwilio) {
