@@ -30,26 +30,35 @@ export class Campaign extends EventEmitter {
   readonly log: BoardEvent[] = [];
   private readonly clinics: Map<string, Clinic>;
   private readonly arm = oursArm();
-  private readonly startMs: number;
-  /** Chairs a patient turned down stay held under a placeholder until their call ends, so they are not offered again. */
-  private readonly declined = new Map<string, Assignment[]>();
+  private startMs: number;
 
   constructor(
     readonly world: World,
-    private readonly opts: { speed?: number; startMinute?: number; clock?: () => number; ours?: OursOptions } = {},
+    private opts: { speed?: number; startMinute?: number; clock?: () => number; ours?: OursOptions } = {},
   ) {
     super();
     this.startMs = (opts.clock ?? Date.now)();
+    this.baseMinute = opts.startMinute ?? CALLS_START;
     this.clinics = new Map([...world.open, ...world.closed].map((c) => [c.ccn, c]));
-    this.ctx = { world, ledger: this.ledger, now: this.now(), assignments: new Map(), pending: new Set(), allResolved: false, ridesUsed: [], byId: new Map(world.patients.map((p) => [p.id, p])) };
+    this.ctx = { world, ledger: this.ledger, now: this.now(), assignments: new Map(), pending: new Set(), allResolved: false, ridesUsed: [], byId: new Map(world.patients.map((p) => [p.id, p])), refused: new Map() };
     for (const p of world.patients) this.patientStatus.set(p.id, "waiting");
     for (const c of world.open) this.clinicStatus.set(c.ccn, "waiting");
   }
 
+  private baseMinute: number;
+
   /** Campaign minute: minutes since midnight of day 0. Real time, sped up for drills. */
   now(): number {
     const ms = (this.opts.clock ?? Date.now)() - this.startMs;
-    return (this.opts.startMinute ?? CALLS_START) + (ms / 60000) * (this.opts.speed ?? 1);
+    return this.baseMinute + (ms / 60000) * (this.opts.speed ?? 1);
+  }
+
+  /** Change the clock speed from now on (a drill runs the clock fast). */
+  setSpeed(speed: number) {
+    const t = this.now();
+    this.startMs = (this.opts.clock ?? Date.now)();
+    this.baseMinute = t;
+    this.opts.speed = speed;
   }
 
   firstName(p: Patient): string {
@@ -114,31 +123,23 @@ export class Campaign extends EventEmitter {
       findChair: ({ located, ride }) => this.findChair(base, located, ride),
       accept: (o) => {
         this.ctx.pending.delete(pid);
-        this.releaseDeclined(pid);
         this.setPatient(pid, "placed", `${speakName(o.clinicName)}, day ${o.slot.day} shift ${o.slot.shift}${o.rideBooked ? ", ride booked" : ""}`);
       },
       decline: (o) => {
         const a = this.ctx.assignments.get(pid);
         if (a && a.ccn === o.ccn) {
           this.ctx.assignments.delete(pid);
-          // keep the chair held under a placeholder so the next offer is a different one
-          const hold = { ...a, patientId: `${pid}#declined${(this.declined.get(pid)?.length ?? 0) + 1}` };
           this.ledger.release(a.ccn, a.slot, pid);
-          this.ledger.reserve(a.ccn, a.slot, hold.patientId, this.now());
-          this.declined.set(pid, [...(this.declined.get(pid) ?? []), hold]);
         }
+        const set = this.ctx.refused!.get(pid) ?? new Set<string>();
+        set.add(o.ccn);
+        this.ctx.refused!.set(pid, set);
         this.emitEvent("note", pid, `declined ${speakName(o.clinicName)}`);
       },
       escalate: (r) => {
-        this.releaseDeclined(pid);
         this.setPatient(pid, r.startsWith("danger") ? "danger" : "handed off", r);
       },
     };
-  }
-
-  private releaseDeclined(pid: string) {
-    for (const h of this.declined.get(pid) ?? []) this.ledger.release(h.ccn, h.slot, h.patientId);
-    this.declined.delete(pid);
   }
 
   /** ZIP to a point: the mean location of CMS clinics in that ZIP, else in the same 3-digit area. */
@@ -154,7 +155,7 @@ export class Campaign extends EventEmitter {
   /** Optional wider ZIP lookup (Census centroids), set by the server. */
   zipLookup?: (zip: string) => { lat: number; lon: number } | null;
 
-  findChair(base: Patient, located: { lat: number; lon: number } | "home", ride: Ride): ChairOffer | "hold" | null {
+  findChair(base: Patient, located: { lat: number; lon: number } | "home", ride: Ride): ChairOffer | "hold" | "wait" | null {
     // The call tells us where they are and how they travel; update what we know.
     const p: Patient = { ...base, ride, ...(located === "home" ? {} : { lat: located.lat, lon: located.lon, evacuated: true }) };
     this.ctx.byId.set(p.id, p);
@@ -175,8 +176,14 @@ export class Campaign extends EventEmitter {
         this.setPatient(p.id, "held", "not due yet; will call back with a chair");
         return "hold";
       }
-      this.setPatient(p.id, "handed off", "no reachable chair yet");
-      return null;
+      if (this.ctx.allResolved) {
+        this.setPatient(p.id, "handed off", "no reachable chair");
+        return null;
+      }
+      // As in the simulation: keep them pending; the next replan places them when chairs are confirmed.
+      this.ctx.pending.add(p.id);
+      this.setPatient(p.id, "held", "due, waiting for a confirmed chair; will call back");
+      return "wait";
     }
     this.ctx.assignments.set(p.id, a);
     const c = this.clinic(a.ccn);

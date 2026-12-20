@@ -22,6 +22,8 @@ export interface Ctx {
   allResolved: boolean;
   ridesUsed: number[];
   byId: Map<string, Patient>;
+  /** Live calls only: clinics a patient turned down. Never offered to them again. */
+  refused?: Map<string, Set<string>>;
 }
 
 export interface Arm {
@@ -207,7 +209,9 @@ export function oursMatch(ctx: Ctx, patients: Patient[], opts: OursOptions): Ass
   patients.forEach((p, pi) => {
     const dl = deadlineDay(p.lastTreatmentDay);
     const mine: Array<{ key: string; cost: number }> = [];
+    const no = ctx.refused?.get(p.id);
     for (const c of confirmed) {
+      if (no?.has(c.ccn)) continue;
       const d = distKm(p, c.ccn, w, cache);
       if (d > maxTravel(p)) continue;
       for (const s of ctx.ledger.openSlots(c.ccn, ctx.now, from, w.days)) {
@@ -255,7 +259,9 @@ export function oursMatch(ctx: Ctx, patients: Patient[], opts: OursOptions): Ass
   for (const p of unplaced) {
     const dl = deadlineDay(p.lastTreatmentDay);
     let best: { ccn: string; s: Slot; d: number } | null = null;
+    const no = ctx.refused?.get(p.id);
     for (const c of confirmed) {
+      if (no?.has(c.ccn)) continue;
       const d = distKm(p, c.ccn, w, cache);
       if (d > 80) continue;
       const s = ctx.ledger.openSlots(c.ccn, ctx.now, from, w.days).find((x) => x.day <= dl && rideFree(ctx, x.day));
@@ -272,7 +278,7 @@ export function oursMatch(ctx: Ctx, patients: Patient[], opts: OursOptions): Ass
     // Nothing on time anywhere: earliest late chair in reach, so they are treated as soon as possible.
     let late: { ccn: string; s: Slot } | null = null;
     for (const c of confirmed) {
-      if (distKm(p, c.ccn, w, cache) > maxTravel(p)) continue;
+      if (no?.has(c.ccn) || distKm(p, c.ccn, w, cache) > maxTravel(p)) continue;
       const s = ctx.ledger.openSlots(c.ccn, ctx.now, from, w.days)[0];
       if (s && (!late || slotStart(s) < slotStart(late.s))) late = { ccn: c.ccn, s };
     }

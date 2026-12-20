@@ -44,6 +44,7 @@ export class Drill {
   }
 
   async run(): Promise<void> {
+    this.c.setSpeed(this.o.speed);
     const skip = this.o.skip ?? new Set<string>();
     for (const cl of this.c.world.open) if (!skip.has(cl.ccn)) this.queue.push({ kind: "clinic", id: cl.ccn, attempt: 1, notBefore: 0 });
     for (const p of triageOrder(this.c.world)) if (!skip.has(p.id)) this.queue.push({ kind: "patient", id: p.id, attempt: 1, notBefore: 0 });

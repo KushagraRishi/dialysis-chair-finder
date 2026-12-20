@@ -29,7 +29,8 @@ export interface PatientBackend {
   now(): number;
   weekday0: number;
   /** Find a chair now with what we know. "hold" means not urgent yet: we will call back. */
-  findChair(info: { located: { lat: number; lon: number } | "home"; ride: Ride }): ChairOffer | "hold" | null;
+  /** "hold": not due yet, call back later. "wait": due, but no confirmed chair yet; call back within the hour. */
+  findChair(info: { located: { lat: number; lon: number } | "home"; ride: Ride }): ChairOffer | "hold" | "wait" | null;
   accept(offer: ChairOffer): void;
   decline(offer: ChairOffer): void;
   locateZip(zip: string): { lat: number; lon: number } | null;
@@ -203,6 +204,11 @@ export class PatientDialog {
     const loc = this.result.location;
     const located = loc === "home" || loc === null ? "home" : this.backend.locateZip(loc.zip)!;
     const offer = this.backend.findChair({ located, ride: this.result.ride! });
+    if (offer === "wait") {
+      this.result.held = true;
+      this.state = "done";
+      return { say: [`${prefix} Clinics near you are confirming their open chairs right now. I will call you back within the hour with your chair. If you feel worse before then, call 9 1 1. ${DIET} Goodbye.`.trim()], end: { reason: "waiting for chairs" } };
+    }
     if (offer === "hold") {
       this.result.held = true;
       this.state = "done";
