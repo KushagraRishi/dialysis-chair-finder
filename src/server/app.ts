@@ -182,7 +182,12 @@ export function createApp(campaign: Campaign, cfg: Config, deps: { dialer?: Dial
     if (path !== "/relay") return socket.destroy();
     if (cfg.twilio?.validate && deps.validate) {
       const sig = String(req.headers["x-twilio-signature"] ?? "");
-      if (!deps.validate(sig, cfg.publicUrl.replace(/^http/, "ws") + (req.url ?? ""), {})) return socket.destroy();
+      // Twilio signs the WebSocket URL; accept the wss form or the https form of the same address.
+      const forms = [cfg.publicUrl.replace(/^http/, "ws") + (req.url ?? ""), cfg.publicUrl + (req.url ?? "")];
+      if (!forms.some((u) => deps.validate!(sig, u, {}))) {
+        campaign.emitEvent("note", "relay", "refused a relay connection with a bad signature");
+        return socket.destroy();
+      }
     }
     wss.handleUpgrade(req, socket, head, (ws) => {
       const session = new RelaySession(campaign, (m) => ws.send(JSON.stringify(m)), cfg.extractor);

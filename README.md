@@ -29,7 +29,7 @@ A language model never decides who gets a chair. Twilio turns speech into text a
 
 ## Does it work? The held-out test
 
-The test plan was written and committed **before any code** ([docs/test-plan.md](docs/test-plan.md)). Twenty disaster scenarios use real CMS clinics in the counties real disasters hit. Five were used to tune the rules, and the other 15 were run once, after the code was locked in git.
+The test plan was written and committed **before any code** ([docs/test-plan.md](docs/test-plan.md)). Twenty disaster scenarios use real CMS clinics in the counties real disasters hit. Five were used to tune the rules, and the other 15 were held out until the code was locked in git. The held-out run was then repeated once to add a counter, and every number came out the same.
 
 Five ways of running the response were compared on the same scenarios, and every method faced the same answered and unanswered calls:
 
@@ -45,7 +45,7 @@ Five ways of running the response were compared on the same scenarios, and every
 
 - **Ours beat the best staff method by 42.8 points** (95% range 25.7 to 52.2 across scenarios). The bar set in advance was 15 points.
 - **The matching rules matter, not just fast calls:** ours beat fast calling alone (B4) by 38.2 points.
-- **Bookings over a clinic's confirmed chairs: 0.**
+- **Bookings over a clinic's confirmed chairs: 0.** Sending people to the nearest open clinic overfilled clinic shifts with booked patients alone 6193 times (staff calling) and 8451 times (fast calling). Ours did it 0 times.
 - It held when staff were faster or slower and when clinics had more or fewer patients. See `results/heldout.txt`.
 
 Every number above is checked against the result files by `npm run check:claims`, which runs in CI.

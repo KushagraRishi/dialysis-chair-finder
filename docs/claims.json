@@ -102,5 +102,29 @@
   "path": "keptInCenterHemodialysis",
   "format": "int",
   "shown": "6932"
+ },
+ {
+  "id": "overbook_b1",
+  "says": "6193 times (staff calling)",
+  "file": "results/heldout.json",
+  "path": "main.overCapacityFromBookingsByArm.B1 staff + nearest open",
+  "format": "int",
+  "shown": "6193"
+ },
+ {
+  "id": "overbook_b4",
+  "says": "8451 times (fast calling)",
+  "file": "results/heldout.json",
+  "path": "main.overCapacityFromBookingsByArm.B4 agent + nearest open",
+  "format": "int",
+  "shown": "8451"
+ },
+ {
+  "id": "overbook_ours",
+  "says": "Ours did it 0 times",
+  "file": "results/heldout.json",
+  "path": "main.overCapacityFromBookingsByArm.OURS agent + rules",
+  "format": "int",
+  "shown": "0"
  }
 ]

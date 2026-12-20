@@ -1,0 +1,1131 @@
+{
+ "generated": "2026-12-20T16:56:18.044Z",
+ "plan": "docs/test-plan.md (with Amendment 1)",
+ "main": {
+  "label": "staff 15 calls/h, 4 patients per station, 5 replicates",
+  "patients": 140748,
+  "runs": 75,
+  "rates": {
+   "B1 staff + nearest open": 0.2009548981157814,
+   "B2 staff + same company first": 0.19306846278455111,
+   "B3 staff + chatbot plan": 0.31958535822889134,
+   "B4 agent + nearest open": 0.36545457129053344,
+   "OURS agent + rules": 0.7473498735328389
+  },
+  "bestBaseline": "B3 staff + chatbot plan",
+  "oursMinusBest": 0.42776451530394755,
+  "oursMinusBestCI95": [
+   0.25678858717390335,
+   0.5216847090663058
+  ],
+  "oursMinusB4": 0.38189530224230545,
+  "oursMinusB4CI95": [
+   0.31532915900735287,
+   0.4188908261802575
+  ],
+  "oursLedgerOver": 0,
+  "oursOverCapacitySlots": 10617,
+  "overCapacitySlotsByArm": {
+   "B1 staff + nearest open": 11146,
+   "B2 staff + same company first": 10119,
+   "B3 staff + chatbot plan": 10607,
+   "B4 agent + nearest open": 14132,
+   "OURS agent + rules": 10617
+  },
+  "overCapacityFromBookingsByArm": {
+   "B1 staff + nearest open": 6193,
+   "B2 staff + same company first": 5627,
+   "B3 staff + chatbot plan": 0,
+   "B4 agent + nearest open": 8451,
+   "OURS agent + rules": 0
+  },
+  "nearestOpenRates": {
+   "B1": 0.2009548981157814,
+   "B4": 0.36545457129053344
+  },
+  "perScenario": [
+   {
+    "id": "H1",
+    "event": "Hurricane Harvey 2017, Houston",
+    "patients": 31528,
+    "rates": {
+     "B1 staff + nearest open": 0.19626998223801065,
+     "B2 staff + same company first": 0.19243212382643998,
+     "B3 staff + chatbot plan": 0.2472405480842426,
+     "B4 agent + nearest open": 0.31793960923623443,
+     "OURS agent + rules": 0.7673179396092362
+    }
+   },
+   {
+    "id": "H2",
+    "event": "Hurricane Beryl 2024, Houston power loss",
+    "patients": 24052,
+    "rates": {
+     "B1 staff + nearest open": 0.1475137202727424,
+     "B2 staff + same company first": 0.14289871944121071,
+     "B3 staff + chatbot plan": 0.2055130550473973,
+     "B4 agent + nearest open": 0.3562281722933644,
+     "OURS agent + rules": 0.7694578413437552
+    }
+   },
+   {
+    "id": "H3",
+    "event": "Hurricane Helene 2024, western North Carolina",
+    "patients": 2708,
+    "rates": {
+     "B1 staff + nearest open": 0.27843426883308714,
+     "B2 staff + same company first": 0.2603397341211226,
+     "B3 staff + chatbot plan": 0.5572378138847858,
+     "B4 agent + nearest open": 0.3641063515509601,
+     "OURS agent + rules": 0.6654357459379616
+    }
+   },
+   {
+    "id": "H4",
+    "event": "Hurricane Helene 2024, Georgia",
+    "patients": 5612,
+    "rates": {
+     "B1 staff + nearest open": 0.2731646471846044,
+     "B2 staff + same company first": 0.28688524590163933,
+     "B3 staff + chatbot plan": 0.6641126158232359,
+     "B4 agent + nearest open": 0.35994297933000713,
+     "OURS agent + rules": 0.8471133285816108
+    }
+   },
+   {
+    "id": "H5",
+    "event": "Hurricane Ian 2022, southwest Florida",
+    "patients": 7144,
+    "rates": {
+     "B1 staff + nearest open": 0.17259238521836506,
+     "B2 staff + same company first": 0.1506159014557671,
+     "B3 staff + chatbot plan": 0.1480963045912654,
+     "B4 agent + nearest open": 0.2353023516237402,
+     "OURS agent + rules": 0.43826987681970886
+    }
+   },
+   {
+    "id": "H6",
+    "event": "Hurricane Sandy 2012, New York and New Jersey",
+    "patients": 13832,
+    "rates": {
+     "B1 staff + nearest open": 0.18717466743782532,
+     "B2 staff + same company first": 0.18731925968768073,
+     "B3 staff + chatbot plan": 0.20264603817235396,
+     "B4 agent + nearest open": 0.5452573742047426,
+     "OURS agent + rules": 0.9337767495662233
+    }
+   },
+   {
+    "id": "H7",
+    "event": "Hurricane Maria 2017, Puerto Rico",
+    "patients": 11876,
+    "rates": {
+     "B1 staff + nearest open": 0.16478612327382958,
+     "B2 staff + same company first": 0.15476591444930954,
+     "B3 staff + chatbot plan": 0.3726002020882452,
+     "B4 agent + nearest open": 0.2931963624115864,
+     "OURS agent + rules": 0.5291343886830583
+    }
+   },
+   {
+    "id": "H8",
+    "event": "Texas freeze 2021, Austin",
+    "patients": 5760,
+    "rates": {
+     "B1 staff + nearest open": 0.25277777777777777,
+     "B2 staff + same company first": 0.21579861111111112,
+     "B3 staff + chatbot plan": 0.5517361111111111,
+     "B4 agent + nearest open": 0.34184027777777776,
+     "OURS agent + rules": 0.7383680555555555
+    }
+   },
+   {
+    "id": "H9",
+    "event": "Texas freeze 2021, Dallas and Fort Worth",
+    "patients": 20132,
+    "rates": {
+     "B1 staff + nearest open": 0.2009239022451818,
+     "B2 staff + same company first": 0.17449831114643355,
+     "B3 staff + chatbot plan": 0.29574806278561494,
+     "B4 agent + nearest open": 0.4647824359229088,
+     "OURS agent + rules": 0.8977746870653686
+    }
+   },
+   {
+    "id": "H10",
+    "event": "Hurricane Michael 2018, Florida Panhandle",
+    "patients": 2132,
+    "rates": {
+     "B1 staff + nearest open": 0.1575984990619137,
+     "B2 staff + same company first": 0.1477485928705441,
+     "B3 staff + chatbot plan": 0.3053470919324578,
+     "B4 agent + nearest open": 0.17589118198874296,
+     "OURS agent + rules": 0.3705440900562852
+    }
+   },
+   {
+    "id": "H11",
+    "event": "Hurricane Florence 2018, North Carolina coast",
+    "patients": 3180,
+    "rates": {
+     "B1 staff + nearest open": 0.26069182389937107,
+     "B2 staff + same company first": 0.23553459119496856,
+     "B3 staff + chatbot plan": 0.4852201257861635,
+     "B4 agent + nearest open": 0.2880503144654088,
+     "OURS agent + rules": 0.6327044025157232
+    }
+   },
+   {
+    "id": "H12",
+    "event": "Hurricane Katrina 2005, Mississippi coast",
+    "patients": 3088,
+    "rates": {
+     "B1 staff + nearest open": 0.16936528497409326,
+     "B2 staff + same company first": 0.20498704663212436,
+     "B3 staff + chatbot plan": 0.4475388601036269,
+     "B4 agent + nearest open": 0.2104922279792746,
+     "OURS agent + rules": 0.5527849740932642
+    }
+   },
+   {
+    "id": "H13",
+    "event": "Eaton fire 2025, Los Angeles County",
+    "patients": 2476,
+    "rates": {
+     "B1 staff + nearest open": 0.7035541195476576,
+     "B2 staff + same company first": 0.6983037156704361,
+     "B3 staff + chatbot plan": 0.944264943457189,
+     "B4 agent + nearest open": 0.778675282714055,
+     "OURS agent + rules": 0.9418416801292407
+    }
+   },
+   {
+    "id": "H14",
+    "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+    "patients": 4348,
+    "rates": {
+     "B1 staff + nearest open": 0.24632014719411224,
+     "B2 staff + same company first": 0.2626494940202392,
+     "B3 staff + chatbot plan": 0.6888224471021159,
+     "B4 agent + nearest open": 0.32290708371665133,
+     "OURS agent + rules": 0.7934682612695492
+    }
+   },
+   {
+    "id": "H15",
+    "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+    "patients": 2880,
+    "rates": {
+     "B1 staff + nearest open": 0.16666666666666666,
+     "B2 staff + same company first": 0.18263888888888888,
+     "B3 staff + chatbot plan": 0.2361111111111111,
+     "B4 agent + nearest open": 0.1857638888888889,
+     "OURS agent + rules": 0.3416666666666667
+    }
+   }
+  ]
+ },
+ "sweeps": [
+  {
+   "label": "staff 10 calls/h",
+   "patients": 58108,
+   "runs": 30,
+   "rates": {
+    "B1 staff + nearest open": 0.21105527638190955,
+    "B2 staff + same company first": 0.20917945893852827,
+    "B3 staff + chatbot plan": 0.296981482756247,
+    "B4 agent + nearest open": 0.355458800853583,
+    "OURS agent + rules": 0.7499139533282853
+   },
+   "bestBaseline": "B3 staff + chatbot plan",
+   "oursMinusBest": 0.4529324705720383,
+   "oursMinusBestCI95": [
+    0.27352874475564115,
+    0.5561227457824317
+   ],
+   "oursMinusB4": 0.39445515247470225,
+   "oursMinusB4CI95": [
+    0.32608050637919106,
+    0.4420345985024529
+   ],
+   "oursLedgerOver": 0,
+   "oursOverCapacitySlots": 4150,
+   "overCapacitySlotsByArm": {
+    "B1 staff + nearest open": 4461,
+    "B2 staff + same company first": 4102,
+    "B3 staff + chatbot plan": 4413,
+    "B4 agent + nearest open": 5733,
+    "OURS agent + rules": 4150
+   },
+   "overCapacityFromBookingsByArm": {
+    "B1 staff + nearest open": 2131,
+    "B2 staff + same company first": 1972,
+    "B3 staff + chatbot plan": 0,
+    "B4 agent + nearest open": 3481,
+    "OURS agent + rules": 0
+   },
+   "nearestOpenRates": {
+    "B1": 0.21105527638190955,
+    "B4": 0.355458800853583
+   },
+   "perScenario": [
+    {
+     "id": "H1",
+     "event": "Hurricane Harvey 2017, Houston",
+     "patients": 12048,
+     "rates": {
+      "B1 staff + nearest open": 0.23464475431606907,
+      "B2 staff + same company first": 0.23514276228419656,
+      "B3 staff + chatbot plan": 0.2398738379814077,
+      "B4 agent + nearest open": 0.3443725099601594,
+      "OURS agent + rules": 0.8341633466135459
+     }
+    },
+    {
+     "id": "H2",
+     "event": "Hurricane Beryl 2024, Houston power loss",
+     "patients": 10576,
+     "rates": {
+      "B1 staff + nearest open": 0.20102118003025718,
+      "B2 staff + same company first": 0.19799546142208774,
+      "B3 staff + chatbot plan": 0.18400151285930408,
+      "B4 agent + nearest open": 0.3122163388804841,
+      "OURS agent + rules": 0.6819213313161876
+     }
+    },
+    {
+     "id": "H3",
+     "event": "Hurricane Helene 2024, western North Carolina",
+     "patients": 1208,
+     "rates": {
+      "B1 staff + nearest open": 0.24089403973509935,
+      "B2 staff + same company first": 0.24172185430463577,
+      "B3 staff + chatbot plan": 0.49420529801324503,
+      "B4 agent + nearest open": 0.3402317880794702,
+      "OURS agent + rules": 0.6490066225165563
+     }
+    },
+    {
+     "id": "H4",
+     "event": "Hurricane Helene 2024, Georgia",
+     "patients": 2336,
+     "rates": {
+      "B1 staff + nearest open": 0.2401541095890411,
+      "B2 staff + same company first": 0.2868150684931507,
+      "B3 staff + chatbot plan": 0.7196061643835616,
+      "B4 agent + nearest open": 0.3266267123287671,
+      "OURS agent + rules": 0.8762842465753424
+     }
+    },
+    {
+     "id": "H5",
+     "event": "Hurricane Ian 2022, southwest Florida",
+     "patients": 2780,
+     "rates": {
+      "B1 staff + nearest open": 0.16546762589928057,
+      "B2 staff + same company first": 0.12985611510791367,
+      "B3 staff + chatbot plan": 0.15971223021582734,
+      "B4 agent + nearest open": 0.2758992805755396,
+      "OURS agent + rules": 0.5061151079136691
+     }
+    },
+    {
+     "id": "H6",
+     "event": "Hurricane Sandy 2012, New York and New Jersey",
+     "patients": 5996,
+     "rates": {
+      "B1 staff + nearest open": 0.11007338225483655,
+      "B2 staff + same company first": 0.10990660440293529,
+      "B3 staff + chatbot plan": 0.11774516344229487,
+      "B4 agent + nearest open": 0.48382254836557703,
+      "OURS agent + rules": 0.9342895263509006
+     }
+    },
+    {
+     "id": "H7",
+     "event": "Hurricane Maria 2017, Puerto Rico",
+     "patients": 4720,
+     "rates": {
+      "B1 staff + nearest open": 0.15508474576271186,
+      "B2 staff + same company first": 0.13305084745762713,
+      "B3 staff + chatbot plan": 0.3423728813559322,
+      "B4 agent + nearest open": 0.2968220338983051,
+      "OURS agent + rules": 0.5637711864406779
+     }
+    },
+    {
+     "id": "H8",
+     "event": "Texas freeze 2021, Austin",
+     "patients": 2572,
+     "rates": {
+      "B1 staff + nearest open": 0.18195956454121306,
+      "B2 staff + same company first": 0.14618973561430793,
+      "B3 staff + chatbot plan": 0.5610419906687403,
+      "B4 agent + nearest open": 0.322706065318818,
+      "OURS agent + rules": 0.7461119751166407
+     }
+    },
+    {
+     "id": "H9",
+     "event": "Texas freeze 2021, Dallas and Fort Worth",
+     "patients": 8468,
+     "rates": {
+      "B1 staff + nearest open": 0.22638167217760982,
+      "B2 staff + same company first": 0.2228389230042513,
+      "B3 staff + chatbot plan": 0.2158715162966462,
+      "B4 agent + nearest open": 0.41166745394426074,
+      "OURS agent + rules": 0.846126594237128
+     }
+    },
+    {
+     "id": "H10",
+     "event": "Hurricane Michael 2018, Florida Panhandle",
+     "patients": 748,
+     "rates": {
+      "B1 staff + nearest open": 0.2018716577540107,
+      "B2 staff + same company first": 0.19786096256684493,
+      "B3 staff + chatbot plan": 0.3355614973262032,
+      "B4 agent + nearest open": 0.23796791443850268,
+      "OURS agent + rules": 0.45989304812834225
+     }
+    },
+    {
+     "id": "H11",
+     "event": "Hurricane Florence 2018, North Carolina coast",
+     "patients": 1100,
+     "rates": {
+      "B1 staff + nearest open": 0.22,
+      "B2 staff + same company first": 0.21636363636363637,
+      "B3 staff + chatbot plan": 0.41909090909090907,
+      "B4 agent + nearest open": 0.2772727272727273,
+      "OURS agent + rules": 0.5827272727272728
+     }
+    },
+    {
+     "id": "H12",
+     "event": "Hurricane Katrina 2005, Mississippi coast",
+     "patients": 1264,
+     "rates": {
+      "B1 staff + nearest open": 0.13844936708860758,
+      "B2 staff + same company first": 0.2064873417721519,
+      "B3 staff + chatbot plan": 0.3512658227848101,
+      "B4 agent + nearest open": 0.17958860759493672,
+      "OURS agent + rules": 0.46914556962025317
+     }
+    },
+    {
+     "id": "H13",
+     "event": "Eaton fire 2025, Los Angeles County",
+     "patients": 1344,
+     "rates": {
+      "B1 staff + nearest open": 0.7827380952380952,
+      "B2 staff + same company first": 0.7953869047619048,
+      "B3 staff + chatbot plan": 0.9375,
+      "B4 agent + nearest open": 0.8058035714285714,
+      "OURS agent + rules": 0.9345238095238095
+     }
+    },
+    {
+     "id": "H14",
+     "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+     "patients": 1708,
+     "rates": {
+      "B1 staff + nearest open": 0.2388758782201405,
+      "B2 staff + same company first": 0.25526932084309134,
+      "B3 staff + chatbot plan": 0.7862997658079626,
+      "B4 agent + nearest open": 0.36007025761124123,
+      "OURS agent + rules": 0.8647540983606558
+     }
+    },
+    {
+     "id": "H15",
+     "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+     "patients": 1240,
+     "rates": {
+      "B1 staff + nearest open": 0.15645161290322582,
+      "B2 staff + same company first": 0.16370967741935483,
+      "B3 staff + chatbot plan": 0.27983870967741936,
+      "B4 agent + nearest open": 0.19112903225806452,
+      "OURS agent + rules": 0.3370967741935484
+     }
+    }
+   ]
+  },
+  {
+   "label": "staff 20 calls/h",
+   "patients": 58108,
+   "runs": 30,
+   "rates": {
+    "B1 staff + nearest open": 0.21181248709299924,
+    "B2 staff + same company first": 0.20558270806085222,
+    "B3 staff + chatbot plan": 0.3170991946031527,
+    "B4 agent + nearest open": 0.355458800853583,
+    "OURS agent + rules": 0.7499139533282853
+   },
+   "bestBaseline": "B3 staff + chatbot plan",
+   "oursMinusBest": 0.43281475872513253,
+   "oursMinusBestCI95": [
+    0.22811426390125972,
+    0.5604822290733523
+   ],
+   "oursMinusB4": 0.39445515247470225,
+   "oursMinusB4CI95": [
+    0.32608050637919106,
+    0.4420345985024529
+   ],
+   "oursLedgerOver": 0,
+   "oursOverCapacitySlots": 4150,
+   "overCapacitySlotsByArm": {
+    "B1 staff + nearest open": 5118,
+    "B2 staff + same company first": 4643,
+    "B3 staff + chatbot plan": 4622,
+    "B4 agent + nearest open": 5733,
+    "OURS agent + rules": 4150
+   },
+   "overCapacityFromBookingsByArm": {
+    "B1 staff + nearest open": 3086,
+    "B2 staff + same company first": 2796,
+    "B3 staff + chatbot plan": 0,
+    "B4 agent + nearest open": 3481,
+    "OURS agent + rules": 0
+   },
+   "nearestOpenRates": {
+    "B1": 0.21181248709299924,
+    "B4": 0.355458800853583
+   },
+   "perScenario": [
+    {
+     "id": "H1",
+     "event": "Hurricane Harvey 2017, Houston",
+     "patients": 12048,
+     "rates": {
+      "B1 staff + nearest open": 0.19098605577689243,
+      "B2 staff + same company first": 0.18999003984063745,
+      "B3 staff + chatbot plan": 0.2656872509960159,
+      "B4 agent + nearest open": 0.3443725099601594,
+      "OURS agent + rules": 0.8341633466135459
+     }
+    },
+    {
+     "id": "H2",
+     "event": "Hurricane Beryl 2024, Houston power loss",
+     "patients": 10576,
+     "rates": {
+      "B1 staff + nearest open": 0.1518532526475038,
+      "B2 staff + same company first": 0.14523449319213314,
+      "B3 staff + chatbot plan": 0.1835287443267776,
+      "B4 agent + nearest open": 0.3122163388804841,
+      "OURS agent + rules": 0.6819213313161876
+     }
+    },
+    {
+     "id": "H3",
+     "event": "Hurricane Helene 2024, western North Carolina",
+     "patients": 1208,
+     "rates": {
+      "B1 staff + nearest open": 0.25662251655629137,
+      "B2 staff + same company first": 0.25496688741721857,
+      "B3 staff + chatbot plan": 0.5637417218543046,
+      "B4 agent + nearest open": 0.3402317880794702,
+      "OURS agent + rules": 0.6490066225165563
+     }
+    },
+    {
+     "id": "H4",
+     "event": "Hurricane Helene 2024, Georgia",
+     "patients": 2336,
+     "rates": {
+      "B1 staff + nearest open": 0.2945205479452055,
+      "B2 staff + same company first": 0.3463184931506849,
+      "B3 staff + chatbot plan": 0.7388698630136986,
+      "B4 agent + nearest open": 0.3266267123287671,
+      "OURS agent + rules": 0.8762842465753424
+     }
+    },
+    {
+     "id": "H5",
+     "event": "Hurricane Ian 2022, southwest Florida",
+     "patients": 2780,
+     "rates": {
+      "B1 staff + nearest open": 0.22841726618705036,
+      "B2 staff + same company first": 0.18633093525179856,
+      "B3 staff + chatbot plan": 0.2866906474820144,
+      "B4 agent + nearest open": 0.2758992805755396,
+      "OURS agent + rules": 0.5061151079136691
+     }
+    },
+    {
+     "id": "H6",
+     "event": "Hurricane Sandy 2012, New York and New Jersey",
+     "patients": 5996,
+     "rates": {
+      "B1 staff + nearest open": 0.16494329553035356,
+      "B2 staff + same company first": 0.16911274182788524,
+      "B3 staff + chatbot plan": 0.021514342895263508,
+      "B4 agent + nearest open": 0.48382254836557703,
+      "OURS agent + rules": 0.9342895263509006
+     }
+    },
+    {
+     "id": "H7",
+     "event": "Hurricane Maria 2017, Puerto Rico",
+     "patients": 4720,
+     "rates": {
+      "B1 staff + nearest open": 0.19406779661016949,
+      "B2 staff + same company first": 0.16483050847457628,
+      "B3 staff + chatbot plan": 0.4641949152542373,
+      "B4 agent + nearest open": 0.2968220338983051,
+      "OURS agent + rules": 0.5637711864406779
+     }
+    },
+    {
+     "id": "H8",
+     "event": "Texas freeze 2021, Austin",
+     "patients": 2572,
+     "rates": {
+      "B1 staff + nearest open": 0.26010886469673405,
+      "B2 staff + same company first": 0.20917573872472783,
+      "B3 staff + chatbot plan": 0.5874805598755832,
+      "B4 agent + nearest open": 0.322706065318818,
+      "OURS agent + rules": 0.7461119751166407
+     }
+    },
+    {
+     "id": "H9",
+     "event": "Texas freeze 2021, Dallas and Fort Worth",
+     "patients": 8468,
+     "rates": {
+      "B1 staff + nearest open": 0.213982050070855,
+      "B2 staff + same company first": 0.19485120453471894,
+      "B3 staff + chatbot plan": 0.23181388757675955,
+      "B4 agent + nearest open": 0.41166745394426074,
+      "OURS agent + rules": 0.846126594237128
+     }
+    },
+    {
+     "id": "H10",
+     "event": "Hurricane Michael 2018, Florida Panhandle",
+     "patients": 748,
+     "rates": {
+      "B1 staff + nearest open": 0.2179144385026738,
+      "B2 staff + same company first": 0.20855614973262032,
+      "B3 staff + chatbot plan": 0.37967914438502676,
+      "B4 agent + nearest open": 0.23796791443850268,
+      "OURS agent + rules": 0.45989304812834225
+     }
+    },
+    {
+     "id": "H11",
+     "event": "Hurricane Florence 2018, North Carolina coast",
+     "patients": 1100,
+     "rates": {
+      "B1 staff + nearest open": 0.2381818181818182,
+      "B2 staff + same company first": 0.23454545454545456,
+      "B3 staff + chatbot plan": 0.46454545454545454,
+      "B4 agent + nearest open": 0.2772727272727273,
+      "OURS agent + rules": 0.5827272727272728
+     }
+    },
+    {
+     "id": "H12",
+     "event": "Hurricane Katrina 2005, Mississippi coast",
+     "patients": 1264,
+     "rates": {
+      "B1 staff + nearest open": 0.15348101265822786,
+      "B2 staff + same company first": 0.2231012658227848,
+      "B3 staff + chatbot plan": 0.3924050632911392,
+      "B4 agent + nearest open": 0.17958860759493672,
+      "OURS agent + rules": 0.46914556962025317
+     }
+    },
+    {
+     "id": "H13",
+     "event": "Eaton fire 2025, Los Angeles County",
+     "patients": 1344,
+     "rates": {
+      "B1 staff + nearest open": 0.8058035714285714,
+      "B2 staff + same company first": 0.8177083333333334,
+      "B3 staff + chatbot plan": 0.9367559523809523,
+      "B4 agent + nearest open": 0.8058035714285714,
+      "OURS agent + rules": 0.9345238095238095
+     }
+    },
+    {
+     "id": "H14",
+     "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+     "patients": 1708,
+     "rates": {
+      "B1 staff + nearest open": 0.2734192037470726,
+      "B2 staff + same company first": 0.2862997658079625,
+      "B3 staff + chatbot plan": 0.7980093676814989,
+      "B4 agent + nearest open": 0.36007025761124123,
+      "OURS agent + rules": 0.8647540983606558
+     }
+    },
+    {
+     "id": "H15",
+     "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+     "patients": 1240,
+     "rates": {
+      "B1 staff + nearest open": 0.1717741935483871,
+      "B2 staff + same company first": 0.17903225806451614,
+      "B3 staff + chatbot plan": 0.3008064516129032,
+      "B4 agent + nearest open": 0.19112903225806452,
+      "OURS agent + rules": 0.3370967741935484
+     }
+    }
+   ]
+  },
+  {
+   "label": "3 patients per station",
+   "patients": 43581,
+   "runs": 30,
+   "rates": {
+    "B1 staff + nearest open": 0.2640829719373121,
+    "B2 staff + same company first": 0.25694683462976986,
+    "B3 staff + chatbot plan": 0.36988595947775404,
+    "B4 agent + nearest open": 0.4874142401505243,
+    "OURS agent + rules": 0.8494068516096464
+   },
+   "bestBaseline": "B3 staff + chatbot plan",
+   "oursMinusBest": 0.4795208921318923,
+   "oursMinusBestCI95": [
+    0.23502786817790744,
+    0.611678539753383
+   ],
+   "oursMinusB4": 0.36199261145912204,
+   "oursMinusB4CI95": [
+    0.30993347097958246,
+    0.39866644015968744
+   ],
+   "oursLedgerOver": 0,
+   "oursOverCapacitySlots": 2166,
+   "overCapacitySlotsByArm": {
+    "B1 staff + nearest open": 2546,
+    "B2 staff + same company first": 2215,
+    "B3 staff + chatbot plan": 2031,
+    "B4 agent + nearest open": 3481,
+    "OURS agent + rules": 2166
+   },
+   "overCapacityFromBookingsByArm": {
+    "B1 staff + nearest open": 1531,
+    "B2 staff + same company first": 1326,
+    "B3 staff + chatbot plan": 0,
+    "B4 agent + nearest open": 2020,
+    "OURS agent + rules": 0
+   },
+   "nearestOpenRates": {
+    "B1": 0.2640829719373121,
+    "B4": 0.4874142401505243
+   },
+   "perScenario": [
+    {
+     "id": "H1",
+     "event": "Hurricane Harvey 2017, Houston",
+     "patients": 9036,
+     "rates": {
+      "B1 staff + nearest open": 0.23173970783532535,
+      "B2 staff + same company first": 0.23041168658698538,
+      "B3 staff + chatbot plan": 0.27600708277999114,
+      "B4 agent + nearest open": 0.49181053563523686,
+      "OURS agent + rules": 0.9303895528995131
+     }
+    },
+    {
+     "id": "H2",
+     "event": "Hurricane Beryl 2024, Houston power loss",
+     "patients": 7932,
+     "rates": {
+      "B1 staff + nearest open": 0.17448310640443773,
+      "B2 staff + same company first": 0.1691880988401412,
+      "B3 staff + chatbot plan": 0.1947806354009077,
+      "B4 agent + nearest open": 0.4333081190115986,
+      "OURS agent + rules": 0.8250126071608673
+     }
+    },
+    {
+     "id": "H3",
+     "event": "Hurricane Helene 2024, western North Carolina",
+     "patients": 906,
+     "rates": {
+      "B1 staff + nearest open": 0.3057395143487859,
+      "B2 staff + same company first": 0.30132450331125826,
+      "B3 staff + chatbot plan": 0.5838852097130243,
+      "B4 agent + nearest open": 0.38852097130242824,
+      "OURS agent + rules": 0.6909492273730684
+     }
+    },
+    {
+     "id": "H4",
+     "event": "Hurricane Helene 2024, Georgia",
+     "patients": 1752,
+     "rates": {
+      "B1 staff + nearest open": 0.3978310502283105,
+      "B2 staff + same company first": 0.4589041095890411,
+      "B3 staff + chatbot plan": 0.8561643835616438,
+      "B4 agent + nearest open": 0.4417808219178082,
+      "OURS agent + rules": 0.9200913242009132
+     }
+    },
+    {
+     "id": "H5",
+     "event": "Hurricane Ian 2022, southwest Florida",
+     "patients": 2085,
+     "rates": {
+      "B1 staff + nearest open": 0.3213429256594724,
+      "B2 staff + same company first": 0.2729016786570743,
+      "B3 staff + chatbot plan": 0.31366906474820144,
+      "B4 agent + nearest open": 0.41247002398081534,
+      "OURS agent + rules": 0.6609112709832135
+     }
+    },
+    {
+     "id": "H6",
+     "event": "Hurricane Sandy 2012, New York and New Jersey",
+     "patients": 4497,
+     "rates": {
+      "B1 staff + nearest open": 0.2021347565043362,
+      "B2 staff + same company first": 0.20413609072715144,
+      "B3 staff + chatbot plan": 0.022904158327774073,
+      "B4 agent + nearest open": 0.5850567044696464,
+      "OURS agent + rules": 0.9375138981543251
+     }
+    },
+    {
+     "id": "H7",
+     "event": "Hurricane Maria 2017, Puerto Rico",
+     "patients": 3540,
+     "rates": {
+      "B1 staff + nearest open": 0.2740112994350282,
+      "B2 staff + same company first": 0.22768361581920904,
+      "B3 staff + chatbot plan": 0.6785310734463277,
+      "B4 agent + nearest open": 0.44124293785310736,
+      "OURS agent + rules": 0.7398305084745763
+     }
+    },
+    {
+     "id": "H8",
+     "event": "Texas freeze 2021, Austin",
+     "patients": 1929,
+     "rates": {
+      "B1 staff + nearest open": 0.3359253499222395,
+      "B2 staff + same company first": 0.2773457750129601,
+      "B3 staff + chatbot plan": 0.8818040435458787,
+      "B4 agent + nearest open": 0.45308449974079834,
+      "OURS agent + rules": 0.9351995852773458
+     }
+    },
+    {
+     "id": "H9",
+     "event": "Texas freeze 2021, Dallas and Fort Worth",
+     "patients": 6351,
+     "rates": {
+      "B1 staff + nearest open": 0.2675169264682727,
+      "B2 staff + same company first": 0.2566524956699732,
+      "B3 staff + chatbot plan": 0.25539285151944574,
+      "B4 agent + nearest open": 0.6038419146591087,
+      "OURS agent + rules": 0.9376476145488899
+     }
+    },
+    {
+     "id": "H10",
+     "event": "Hurricane Michael 2018, Florida Panhandle",
+     "patients": 561,
+     "rates": {
+      "B1 staff + nearest open": 0.2976827094474153,
+      "B2 staff + same company first": 0.2887700534759358,
+      "B3 staff + chatbot plan": 0.5258467023172906,
+      "B4 agent + nearest open": 0.3333333333333333,
+      "OURS agent + rules": 0.5508021390374331
+     }
+    },
+    {
+     "id": "H11",
+     "event": "Hurricane Florence 2018, North Carolina coast",
+     "patients": 825,
+     "rates": {
+      "B1 staff + nearest open": 0.3054545454545455,
+      "B2 staff + same company first": 0.30424242424242426,
+      "B3 staff + chatbot plan": 0.5515151515151515,
+      "B4 agent + nearest open": 0.37696969696969695,
+      "OURS agent + rules": 0.6484848484848484
+     }
+    },
+    {
+     "id": "H12",
+     "event": "Hurricane Katrina 2005, Mississippi coast",
+     "patients": 948,
+     "rates": {
+      "B1 staff + nearest open": 0.21835443037974683,
+      "B2 staff + same company first": 0.2721518987341772,
+      "B3 staff + chatbot plan": 0.45042194092827004,
+      "B4 agent + nearest open": 0.26582278481012656,
+      "OURS agent + rules": 0.5527426160337553
+     }
+    },
+    {
+     "id": "H13",
+     "event": "Eaton fire 2025, Los Angeles County",
+     "patients": 1008,
+     "rates": {
+      "B1 staff + nearest open": 0.8273809523809523,
+      "B2 staff + same company first": 0.8343253968253969,
+      "B3 staff + chatbot plan": 0.9255952380952381,
+      "B4 agent + nearest open": 0.8273809523809523,
+      "OURS agent + rules": 0.9226190476190477
+     }
+    },
+    {
+     "id": "H14",
+     "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+     "patients": 1281,
+     "rates": {
+      "B1 staff + nearest open": 0.3739266198282592,
+      "B2 staff + same company first": 0.3918813427010148,
+      "B3 staff + chatbot plan": 0.8704137392661982,
+      "B4 agent + nearest open": 0.4964871194379391,
+      "OURS agent + rules": 0.882903981264637
+     }
+    },
+    {
+     "id": "H15",
+     "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+     "patients": 930,
+     "rates": {
+      "B1 staff + nearest open": 0.23870967741935484,
+      "B2 staff + same company first": 0.24193548387096775,
+      "B3 staff + chatbot plan": 0.3709677419354839,
+      "B4 agent + nearest open": 0.27204301075268816,
+      "OURS agent + rules": 0.46021505376344085
+     }
+    }
+   ]
+  },
+  {
+   "label": "5 patients per station",
+   "patients": 72635,
+   "runs": 30,
+   "rates": {
+    "B1 staff + nearest open": 0.14669236593928547,
+    "B2 staff + same company first": 0.1431678942658498,
+    "B3 staff + chatbot plan": 0.22931093825290838,
+    "B4 agent + nearest open": 0.2258553039168445,
+    "OURS agent + rules": 0.5070145246781854
+   },
+   "bestBaseline": "B3 staff + chatbot plan",
+   "oursMinusBest": 0.27770358642527704,
+   "oursMinusBestCI95": [
+    0.16586496667632572,
+    0.3769021349763577
+   ],
+   "oursMinusB4": 0.2811592207613409,
+   "oursMinusB4CI95": [
+    0.24211804712169055,
+    0.32420979506773184
+   ],
+   "oursLedgerOver": 0,
+   "oursOverCapacitySlots": 8302,
+   "overCapacitySlotsByArm": {
+    "B1 staff + nearest open": 9211,
+    "B2 staff + same company first": 8740,
+    "B3 staff + chatbot plan": 8036,
+    "B4 agent + nearest open": 9161,
+    "OURS agent + rules": 8302
+   },
+   "overCapacityFromBookingsByArm": {
+    "B1 staff + nearest open": 5031,
+    "B2 staff + same company first": 4526,
+    "B3 staff + chatbot plan": 0,
+    "B4 agent + nearest open": 5601,
+    "OURS agent + rules": 0
+   },
+   "nearestOpenRates": {
+    "B1": 0.14669236593928547,
+    "B4": 0.2258553039168445
+   },
+   "perScenario": [
+    {
+     "id": "H1",
+     "event": "Hurricane Harvey 2017, Houston",
+     "patients": 15060,
+     "rates": {
+      "B1 staff + nearest open": 0.15697211155378485,
+      "B2 staff + same company first": 0.1553784860557769,
+      "B3 staff + chatbot plan": 0.1949535192563081,
+      "B4 agent + nearest open": 0.20418326693227093,
+      "OURS agent + rules": 0.4848605577689243
+     }
+    },
+    {
+     "id": "H2",
+     "event": "Hurricane Beryl 2024, Houston power loss",
+     "patients": 13220,
+     "rates": {
+      "B1 staff + nearest open": 0.12685325264750377,
+      "B2 staff + same company first": 0.12367624810892587,
+      "B3 staff + chatbot plan": 0.14046898638426628,
+      "B4 agent + nearest open": 0.18608169440242056,
+      "OURS agent + rules": 0.4518910741301059
+     }
+    },
+    {
+     "id": "H3",
+     "event": "Hurricane Helene 2024, western North Carolina",
+     "patients": 1510,
+     "rates": {
+      "B1 staff + nearest open": 0.18741721854304635,
+      "B2 staff + same company first": 0.17947019867549668,
+      "B3 staff + chatbot plan": 0.45165562913907287,
+      "B4 agent + nearest open": 0.25165562913907286,
+      "OURS agent + rules": 0.5821192052980132
+     }
+    },
+    {
+     "id": "H4",
+     "event": "Hurricane Helene 2024, Georgia",
+     "patients": 2920,
+     "rates": {
+      "B1 staff + nearest open": 0.18493150684931506,
+      "B2 staff + same company first": 0.21404109589041095,
+      "B3 staff + chatbot plan": 0.4684931506849315,
+      "B4 agent + nearest open": 0.22773972602739725,
+      "OURS agent + rules": 0.6315068493150685
+     }
+    },
+    {
+     "id": "H5",
+     "event": "Hurricane Ian 2022, southwest Florida",
+     "patients": 3475,
+     "rates": {
+      "B1 staff + nearest open": 0.11510791366906475,
+      "B2 staff + same company first": 0.09410071942446044,
+      "B3 staff + chatbot plan": 0.1418705035971223,
+      "B4 agent + nearest open": 0.1614388489208633,
+      "OURS agent + rules": 0.3424460431654676
+     }
+    },
+    {
+     "id": "H6",
+     "event": "Hurricane Sandy 2012, New York and New Jersey",
+     "patients": 7495,
+     "rates": {
+      "B1 staff + nearest open": 0.0865910607071381,
+      "B2 staff + same company first": 0.08965977318212141,
+      "B3 staff + chatbot plan": 0.04563042028018679,
+      "B4 agent + nearest open": 0.3356904603068713,
+      "OURS agent + rules": 0.7298198799199467
+     }
+    },
+    {
+     "id": "H7",
+     "event": "Hurricane Maria 2017, Puerto Rico",
+     "patients": 5900,
+     "rates": {
+      "B1 staff + nearest open": 0.10915254237288136,
+      "B2 staff + same company first": 0.09322033898305085,
+      "B3 staff + chatbot plan": 0.2352542372881356,
+      "B4 agent + nearest open": 0.17372881355932204,
+      "OURS agent + rules": 0.32796610169491525
+     }
+    },
+    {
+     "id": "H8",
+     "event": "Texas freeze 2021, Austin",
+     "patients": 3215,
+     "rates": {
+      "B1 staff + nearest open": 0.1390357698289269,
+      "B2 staff + same company first": 0.1166407465007776,
+      "B3 staff + chatbot plan": 0.3922239502332815,
+      "B4 agent + nearest open": 0.20715396578538103,
+      "OURS agent + rules": 0.5396578538102644
+     }
+    },
+    {
+     "id": "H9",
+     "event": "Texas freeze 2021, Dallas and Fort Worth",
+     "patients": 10585,
+     "rates": {
+      "B1 staff + nearest open": 0.1394426074633916,
+      "B2 staff + same company first": 0.13131790269248939,
+      "B3 staff + chatbot plan": 0.17609825224374115,
+      "B4 agent + nearest open": 0.242796410014171,
+      "OURS agent + rules": 0.5098724610297591
+     }
+    },
+    {
+     "id": "H10",
+     "event": "Hurricane Michael 2018, Florida Panhandle",
+     "patients": 935,
+     "rates": {
+      "B1 staff + nearest open": 0.13155080213903744,
+      "B2 staff + same company first": 0.11978609625668449,
+      "B3 staff + chatbot plan": 0.3016042780748663,
+      "B4 agent + nearest open": 0.15080213903743314,
+      "OURS agent + rules": 0.360427807486631
+     }
+    },
+    {
+     "id": "H11",
+     "event": "Hurricane Florence 2018, North Carolina coast",
+     "patients": 1375,
+     "rates": {
+      "B1 staff + nearest open": 0.15272727272727274,
+      "B2 staff + same company first": 0.14036363636363636,
+      "B3 staff + chatbot plan": 0.36872727272727274,
+      "B4 agent + nearest open": 0.1869090909090909,
+      "OURS agent + rules": 0.46254545454545454
+     }
+    },
+    {
+     "id": "H12",
+     "event": "Hurricane Katrina 2005, Mississippi coast",
+     "patients": 1580,
+     "rates": {
+      "B1 staff + nearest open": 0.09683544303797469,
+      "B2 staff + same company first": 0.13670886075949368,
+      "B3 staff + chatbot plan": 0.2968354430379747,
+      "B4 agent + nearest open": 0.12468354430379747,
+      "OURS agent + rules": 0.38924050632911394
+     }
+    },
+    {
+     "id": "H13",
+     "event": "Eaton fire 2025, Los Angeles County",
+     "patients": 1680,
+     "rates": {
+      "B1 staff + nearest open": 0.6821428571428572,
+      "B2 staff + same company first": 0.6708333333333333,
+      "B3 staff + chatbot plan": 0.9267857142857143,
+      "B4 agent + nearest open": 0.6869047619047619,
+      "OURS agent + rules": 0.924404761904762
+     }
+    },
+    {
+     "id": "H14",
+     "event": "Coastal hurricane, Charleston and Myrtle Beach SC (hypothetical)",
+     "patients": 2135,
+     "rates": {
+      "B1 staff + nearest open": 0.16627634660421545,
+      "B2 staff + same company first": 0.1756440281030445,
+      "B3 staff + chatbot plan": 0.5864168618266979,
+      "B4 agent + nearest open": 0.2351288056206089,
+      "OURS agent + rules": 0.7161592505854801
+     }
+    },
+    {
+     "id": "H15",
+     "event": "Hurricane Harvey 2017, Beaumont and Orange TX",
+     "patients": 1550,
+     "rates": {
+      "B1 staff + nearest open": 0.12129032258064516,
+      "B2 staff + same company first": 0.12322580645161291,
+      "B3 staff + chatbot plan": 0.2567741935483871,
+      "B4 agent + nearest open": 0.15225806451612903,
+      "OURS agent + rules": 0.27806451612903227
+     }
+    }
+   ]
+  }
+ ]
+}

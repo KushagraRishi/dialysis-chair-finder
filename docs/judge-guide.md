@@ -41,7 +41,7 @@ This is Hurricane Laura near Lake Charles, with real CMS clinics. The drill robo
 
 ## 4. Check the main result
 
-The result was run once on 15 held-out disasters, after the code was locked in git. It is in `results/heldout.txt` (summary) and `results/heldout.json` (per scenario). To rerun it, use `npm run eval`. It took 28 minutes on a laptop.
+The result was run on 15 held-out disasters after the code was locked in git, then run again to add a counter; the numbers matched. It is in `results/heldout.txt` (summary) and `results/heldout.json` (per scenario). To rerun it, use `npm run eval`. It took 28 minutes on a laptop.
 
 `npm run check:claims` checks that every number in the README matches those files.
 
