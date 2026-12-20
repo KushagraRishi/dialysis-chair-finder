@@ -34,15 +34,13 @@ function solve(cost: (number | null)[][], cap: number[]): [number, number] {
 }
 
 describe("min-cost flow", () => {
-  it("matches brute force on 300 random small assignment problems", () => {
-    let seed = 7;
+  it.each(Array.from({ length: 400 }, (_, k) => k))("matches brute force on random assignment problem %i", (k) => {
+    let seed = 7 + k * 7919;
     const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    for (let k = 0; k < 300; k++) {
-      const n = 1 + Math.floor(rnd() * 6), m = 1 + Math.floor(rnd() * 4);
-      const cost = Array.from({ length: n }, () => Array.from({ length: m }, () => (rnd() < 0.3 ? null : Math.floor(rnd() * 50))));
-      const cap = Array.from({ length: m }, () => Math.floor(rnd() * 3));
-      expect(solve(cost, cap)).toEqual(brute(cost, cap));
-    }
+    const n = 1 + Math.floor(rnd() * 6), m = 1 + Math.floor(rnd() * 4);
+    const cost = Array.from({ length: n }, () => Array.from({ length: m }, () => (rnd() < 0.3 ? null : Math.floor(rnd() * 50))));
+    const cap = Array.from({ length: m }, () => Math.floor(rnd() * 3));
+    expect(solve(cost, cap)).toEqual(brute(cost, cap));
   });
   it("rejects negative and fractional costs", () => {
     const f = new MinCostFlow(2);
