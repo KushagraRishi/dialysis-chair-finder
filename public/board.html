@@ -53,7 +53,7 @@
     <div class="tile held"><b id="n-held">0</b><span>held for call back</span></div>
     <div class="tile"><b id="n-calling">0</b><span>on a call now</span></div>
     <div class="tile"><b id="n-waiting">0</b><span>not called yet</span></div>
-    <div class="tile danger"><b id="n-danger">0</b><span>sent to 911 or a person</span></div>
+    <div class="tile danger"><b id="n-danger">0</b><span>handed to a person, <span id="n-911">0</span> sent to 911</span></div>
     <div class="tile"><b id="n-clinics">0</b><span>clinics confirmed chairs</span></div>
   </section>
   <section class="card">
@@ -91,7 +91,7 @@ function counts() {
   const c = {}; for (const p of st.patients) c[p.status] = (c[p.status] || 0) + 1;
   $("n-placed").textContent = c.placed || 0; $("n-held").textContent = (c.held || 0) + (c.offered || 0);
   $("n-calling").textContent = c.calling || 0; $("n-waiting").textContent = c.waiting || 0;
-  $("n-danger").textContent = (c.danger || 0) + (c["handed off"] || 0);
+  $("n-danger").textContent = (c.danger || 0) + (c["handed off"] || 0); $("n-911").textContent = c.danger || 0;
   $("n-clinics").textContent = st.clinics.filter((k) => k.status === "confirmed").length;
 }
 function drawDots() {

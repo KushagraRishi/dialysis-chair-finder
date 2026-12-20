@@ -1,7 +1,97 @@
 # Dialysis Chair Finder
 
-When a hurricane, flood or freeze closes dialysis clinics, this phone agent calls every open clinic to ask how many extra chairs it can run, calls every patient at once (landlines too) to learn where they are and whether they have a ride, matches the most overdue patients to confirmed chairs with fixed rules, and calls each one back with a clinic and a time.
+**A phone agent that finds dialysis patients a confirmed chair at an open clinic when a disaster closes theirs.**
 
-Built for the Twilio Voice AI Hackathon 2026 (Track 1). Work in progress.
+Built on Twilio Voice and ConversationRelay for the Twilio Voice AI Hackathon 2026 (Track 1).
 
-The test plan was written and committed before any code: [docs/test-plan.md](docs/test-plan.md).
+## The problem
+
+People on dialysis need treatment about three times a week. When a hurricane, flood or freeze closes their clinic, someone has to phone every patient and every open clinic by hand to find free chairs. That takes days, and missed sessions hurt people.
+
+- After Hurricane Sandy, 26.3% of 357 patients surveyed missed at least one session, and 66.1% were treated at a clinic that was not their own ([Murakami 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4527030)).
+- After Hurricane Katrina, 44% of 386 patients missed at least one session ([Anderson 2009](https://pubmed.ncbi.nlm.nih.gov/19212421/)).
+- Patients who got dialysis early, before Sandy hit, had 28% lower odds of dying within 30 days ([Lurie 2015, via ASPR TRACIE](https://asprtracie.hhs.gov/technical-resources/resource/6620/early-dialysis-and-adverse-outcomes-after-hurricane-sandy)).
+
+Today the default is "go to the nearest open clinic". Nobody checks whether that clinic has room.
+
+## What it does
+
+1. **Calls every open clinic nearby** and asks how many extra patients it can take on each shift, and whether it can add a late shift. It reads the numbers back, and stores them only after the clinic says yes.
+2. **Calls every patient of the closed clinics at once**, landlines too. It asks a safety question first, then where they are now, and how they can travel.
+3. **Matches patients to confirmed chairs with fixed rules**: most overdue first, never more patients than a clinic confirmed, and only clinics the patient can reach. If needed, it books a ride. Patients who are not due yet are held, so the chairs go to the people who need them first.
+4. **Tells each patient their clinic and time**, on that call or on a call back.
+
+Anything it cannot handle goes to a person. If a patient says "chest pain", "can't breathe" or another danger word at any point, it stops and tells them to call 911.
+
+A language model never decides who gets a chair. Twilio turns speech into text and text into speech, and the rules in `src/engine` decide.
+
+**Twilio parts used:** outbound Voice calls with answering machine detection and status callbacks, TwiML `<Connect><ConversationRelay>`, the ConversationRelay WebSocket (speech, keypad digits and interruptions), `<Dial>` to transfer to a person, and request signature checks on every webhook.
+
+## Does it work? The held-out test
+
+The test plan was written and committed **before any code** ([docs/test-plan.md](docs/test-plan.md)). Twenty disaster scenarios use real CMS clinics in the counties real disasters hit. Five were used to tune the rules, and the other 15 were run once, after the code was locked in git.
+
+Five ways of running the response were compared on the same scenarios, and every method faced the same answered and unanswered calls:
+
+| Method | Treated on time |
+|---|---|
+| B1: 3 staff phone patients, nearest open clinic (today's default) | 20.1% |
+| B2: 3 staff, same company's clinic first | 19.3% |
+| B3: 3 staff, the plan ChatGPT and Gemini gave (most overdue first, confirmed chairs only) | 32.0% |
+| B4: this agent's fast calling, nearest open clinic | 36.5% |
+| **Ours: this agent's calling plus the matching rules** | **74.7%** |
+
+"On time" means treated within 3 days of the last session. 140748 simulated patients were run across 15 held-out disasters, 5 times each.
+
+- **Ours beat the best staff method by 42.8 points** (95% range 25.7 to 52.2 across scenarios). The bar set in advance was 15 points.
+- **The matching rules matter, not just fast calls:** ours beat fast calling alone (B4) by 38.2 points.
+- **Bookings over a clinic's confirmed chairs: 0.**
+- It held when staff were faster or slower and when clinics had more or fewer patients. See `results/heldout.txt`.
+
+Every number above is checked against the result files by `npm run check:claims`, which runs in CI.
+
+**What is simulated:** patients, how many spare chairs each clinic has, who answers the phone, and which clinics close. The clinics, their sizes and the places are real. See [docs/limits.md](docs/limits.md) for every assumption.
+
+## Run it
+
+You need Node.js 20 or newer.
+
+```bash
+git clone https://github.com/KushagraRishi/dialysis-chair-finder.git
+cd dialysis-chair-finder
+npm ci
+npm test
+```
+
+Try it with no accounts:
+
+```bash
+npm run talk -- patient     # you answer the phone as a patient
+npm run talk -- clinic      # you answer as a clinic's charge nurse
+npm run drill -- T1         # the whole Hurricane Laura scenario, every call
+BOARD_TOKEN=pick-a-password npm start   # live board at http://localhost:8080
+```
+
+Rerun the held-out test (about 30 minutes): `npm run eval`. Rebuild the clinic data from the CMS file: `npm run build:data`.
+
+Real phone calls need a Twilio account. The steps are in [docs/judge-guide.md](docs/judge-guide.md).
+
+## Where things are
+
+| Part | Files |
+|---|---|
+| Matcher (min cost flow over confirmed chairs) and the four other methods | `src/engine/` |
+| Disaster scenarios and the call simulation | `scenarios/spec.json`, `src/sim/` |
+| Call scripts and speech parsing | `src/voice/` |
+| Twilio server, live board and drill robot | `src/server/`, `public/board.html` |
+| Test plan, judge guide, limits | `docs/` |
+| Results | `results/` |
+
+## Data
+
+- CMS Dialysis Facility Listing by Facility, released 2026-10-22 ([data.cms.gov](https://data.cms.gov/provider-data/dataset/23ew-n7w9)): 7471 clinics read, 6932 in-center hemodialysis clinics kept.
+- US Census Bureau 2024 ZCTA Gazetteer, for ZIP code locations.
+
+## License
+
+MIT

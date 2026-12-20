@@ -1,0 +1,106 @@
+[
+ {
+  "id": "b1",
+  "says": "| 20.1% |",
+  "file": "results/heldout.json",
+  "path": "main.rates.B1 staff + nearest open",
+  "format": "pct1",
+  "shown": "20.1"
+ },
+ {
+  "id": "b2",
+  "says": "| 19.3% |",
+  "file": "results/heldout.json",
+  "path": "main.rates.B2 staff + same company first",
+  "format": "pct1",
+  "shown": "19.3"
+ },
+ {
+  "id": "b3",
+  "says": "| 32.0% |",
+  "file": "results/heldout.json",
+  "path": "main.rates.B3 staff + chatbot plan",
+  "format": "pct1",
+  "shown": "32.0"
+ },
+ {
+  "id": "b4",
+  "says": "| 36.5% |",
+  "file": "results/heldout.json",
+  "path": "main.rates.B4 agent + nearest open",
+  "format": "pct1",
+  "shown": "36.5"
+ },
+ {
+  "id": "ours",
+  "says": "**74.7%**",
+  "file": "results/heldout.json",
+  "path": "main.rates.OURS agent + rules",
+  "format": "pct1",
+  "shown": "74.7"
+ },
+ {
+  "id": "patients",
+  "says": "140748 simulated patients",
+  "file": "results/heldout.json",
+  "path": "main.patients",
+  "format": "int",
+  "shown": "140748"
+ },
+ {
+  "id": "gap",
+  "says": "by 42.8 points",
+  "file": "results/heldout.json",
+  "path": "main.oursMinusBest",
+  "format": "pts1",
+  "shown": "42.8"
+ },
+ {
+  "id": "gap_lo",
+  "says": "95% range 25.7 to",
+  "file": "results/heldout.json",
+  "path": "main.oursMinusBestCI95.0",
+  "format": "pts1",
+  "shown": "25.7"
+ },
+ {
+  "id": "gap_hi",
+  "says": "to 52.2 across",
+  "file": "results/heldout.json",
+  "path": "main.oursMinusBestCI95.1",
+  "format": "pts1",
+  "shown": "52.2"
+ },
+ {
+  "id": "vs_b4",
+  "says": "(B4) by 38.2 points",
+  "file": "results/heldout.json",
+  "path": "main.oursMinusB4",
+  "format": "pts1",
+  "shown": "38.2"
+ },
+ {
+  "id": "ledger",
+  "says": "confirmed chairs: 0.**",
+  "file": "results/heldout.json",
+  "path": "main.oursLedgerOver",
+  "format": "int",
+  "shown": "0"
+ },
+ {
+  "id": "rows",
+  "says": "7471 clinics read",
+  "file": "data/clinics.summary.json",
+  "path": "rowsRead",
+  "format": "int",
+  "shown": "7471"
+ },
+ {
+  "id": "kept",
+  "says": "6932 in-center",
+  "file": "data/clinics.summary.json",
+  "path": "keptInCenterHemodialysis",
+  "format": "int",
+  "shown": "6932"
+ }
+]

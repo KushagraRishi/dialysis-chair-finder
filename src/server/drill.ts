@@ -112,6 +112,8 @@ export class Drill {
       if (m.type === "end") ended = true;
       else this.transcript.push(`${job.id} agent: ${m.token}`);
     });
+    this.transcript.push(`${job.id} [${job.kind === "callback" ? "call back" : `${job.kind} call`}]`);
+    this.transcript.push(`${job.id} agent: ${RelaySession.greetingFor(this.c, job.kind, job.id)}`);
     await s.handle(JSON.stringify({ type: "setup", callSid: `DRILL-${job.kind}-${job.id}-${job.attempt}`, customParameters: { kind: job.kind, id: job.id } }));
     for (const l of lines) {
       if (ended) break;
