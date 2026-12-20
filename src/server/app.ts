@@ -1,4 +1,5 @@
 // HTTP and WebSocket server.
+//   POST /voice, /voice/choose                         judge dial-in line: pick a role, then ConversationRelay
 //   POST /twiml?kind=patient|clinic|callback&id=...   TwiML that connects the call to ConversationRelay
 //   WS   /relay                                       ConversationRelay messages (see relay.ts)
 //   POST /connect-action                              session ended: warm transfer to a person if needed
@@ -49,6 +50,25 @@ export function twiml(cfg: Config, campaign: Campaign, kind: string, id: string)
     </ConversationRelay>
   </Connect>
 </Response>`;
+}
+
+/** The dial-in menu a judge hears when calling the project's Twilio number. */
+export function voiceMenu(cfg: Config): string {
+  const choose = xmlEscape(cfg.publicUrl + "/voice/choose");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Gather input="dtmf speech" numDigits="1" timeout="6" speechTimeout="auto" hints="patient,clinic,nurse" action="${choose}" method="POST">
+    <Say>Thanks for calling the Dialysis Chair Finder demo line. In this demo, a hurricane has closed dialysis clinics around Lake Charles, Louisiana. To play a patient whose clinic closed, press 1 or say patient. To play a clinic's charge nurse, press 2 or say clinic.</Say>
+  </Gather>
+  <Redirect method="POST">${choose}</Redirect>
+</Response>`;
+}
+
+/** Role from the menu answer: 2 or a clinic word means clinic, anything else (or nothing) means patient. */
+export function chooseRole(params: Record<string, string>): "patient" | "clinic" {
+  if (params.Digits === "2") return "clinic";
+  if (!params.Digits && /\b(clinic|nurse|two)\b/i.test(params.SpeechResult ?? "")) return "clinic";
+  return "patient";
 }
 
 export function connectAction(cfg: Config, handoffData: string | undefined): string {
@@ -110,6 +130,21 @@ export function createApp(campaign: Campaign, cfg: Config, deps: { dialer?: Dial
         campaign.on("event", on);
         req.on("close", () => campaign.off("event", on));
         return;
+      }
+      if (req.method === "POST" && path === "/voice") {
+        const params = form(await body(req));
+        if (!fromTwilio(req, params)) return send(res, 403, "text/plain", "bad signature");
+        return send(res, 200, "text/xml", voiceMenu(cfg));
+      }
+      if (req.method === "POST" && path === "/voice/choose") {
+        const params = form(await body(req));
+        if (!fromTwilio(req, params)) return send(res, 403, "text/plain", "bad signature");
+        const kind = chooseRole(params);
+        const id = campaign.nextDemo(kind);
+        if (!id) return send(res, 200, "text/xml", `<?xml version="1.0" encoding="UTF-8"?><Response><Say>Every ${kind} in this demo has already been called. Please try again later. Goodbye.</Say><Hangup/></Response>`);
+        if (params.CallSid) callIndex.set(params.CallSid, { kind, id });
+        campaign.emitEvent("note", id, `judge dialed in as ${kind}`);
+        return send(res, 200, "text/xml", twiml(cfg, campaign, kind, id));
       }
       if (req.method === "POST" && path === "/twiml") {
         const params = form(await body(req));

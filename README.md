@@ -76,7 +76,7 @@ BOARD_TOKEN=pick-a-password npm start   # live board at http://localhost:8080
 
 Rerun the held-out test (about 30 minutes): `npm run eval`. Rebuild the clinic data from the CMS file: `npm run build:data`.
 
-Real phone calls need a Twilio account. The steps are in [docs/judge-guide.md](docs/judge-guide.md).
+Real phone calls need a Twilio account. The steps are in [docs/judge-guide.md](docs/judge-guide.md). Judges can also dial the demo line: a menu lets you play a patient whose clinic closed (press 1) or a clinic's charge nurse (press 2), and the agent takes it from there (`POST /voice`, on with `DEMO_LINE=on`).
 
 ## Where things are
 

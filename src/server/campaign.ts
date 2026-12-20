@@ -47,6 +47,38 @@ export class Campaign extends EventEmitter {
 
   private baseMinute: number;
 
+  /**
+   * Judge dial-in line: the next role to hand a caller. A patient who is due and not yet called,
+   * or an open clinic not yet called. Marks it "calling" so the next caller gets a new one.
+   */
+  nextDemo(kind: "patient" | "clinic"): string | null {
+    if (kind === "clinic") {
+      const c = this.world.open.find((k) => this.clinicStatus.get(k.ccn) === "waiting");
+      if (!c) return null;
+      this.setClinic(c.ccn, "calling", "judge dial-in");
+      return c.ccn;
+    }
+    const waiting = this.world.patients.filter((p) => this.patientStatus.get(p.id) === "waiting");
+    const p = waiting.find((x) => deadlineDay(x.lastTreatmentDay) <= 1) ?? waiting[0];
+    if (!p) return null;
+    this.setPatient(p.id, "calling", "judge dial-in");
+    return p.id;
+  }
+
+  /**
+   * Demo line only: let every open clinic but the first confirm two extra chairs per shift for the
+   * next two days, as if their calls already happened, so a judge who dials in as a patient can be
+   * offered a real chair. The first clinic is left for a judge who plays a charge nurse.
+   */
+  seedDemoChairs(): number {
+    let n = 0;
+    for (const k of this.world.open.slice(1)) {
+      this.clinicBackend(k.ccn).confirm({ 1: [2, 2, 2, 0], 2: [2, 2, 2, 2] });
+      n++;
+    }
+    return n;
+  }
+
   /** Campaign minute: minutes since midnight of day 0. Real time, sped up for drills. */
   now(): number {
     const ms = (this.opts.clock ?? Date.now)() - this.startMs;

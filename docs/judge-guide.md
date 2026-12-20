@@ -63,6 +63,12 @@ Open http://localhost:8080, type the password, and press **Start drill** to watc
 
 Only numbers listed in `.env` can ever be dialed.
 
+## 7. Call the demo line yourself
+
+When the project's server is live, judges dial its Twilio number. A short menu asks you to press 1 to play a patient whose clinic closed, or press 2 to play a clinic's charge nurse. Then you talk to the agent. As a patient, try "I'm at home" or "I'm at my sister's, ZIP 70601", any way of getting there, and "yes". Say "chest pain" at any point to hear the 911 path. As a nurse, give extra chairs per shift and listen to the read-back.
+
+To run the line yourself: set `DEMO_LINE=on`, run `npm start`, and set your Twilio number's "A call comes in" webhook to `PUBLIC_URL/voice` (HTTP POST). Each caller gets their own patient or clinic, and the board shows the call live.
+
 ## Where things are
 | Part | File |
 |---|---|
@@ -70,6 +76,7 @@ Only numbers listed in `.env` can ever be dialed.
 | Chair ledger | `src/engine/ledger.ts` |
 | Call simulation and the five methods compared | `src/sim/simulate.ts`, `src/engine/policies.ts` |
 | Call scripts | `src/voice/dialogs.ts`, `src/voice/nlu.ts` |
-| Twilio server | `src/server/app.ts`, `src/server/relay.ts`, `src/server/main.ts` |
+| Twilio server and dial-in line | `src/server/app.ts`, `src/server/relay.ts`, `src/server/main.ts` |
+| Claude helper for free answers | `src/voice/llm.ts` |
 | Test plan, written before the code | `docs/test-plan.md` |
 | What is simulated and what is not | `docs/limits.md` |

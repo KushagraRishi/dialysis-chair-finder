@@ -17,6 +17,8 @@ if (!sc) throw new Error(`no scenario ${scenarioId}`);
 const world = buildWorld(sc, spec.defaults, clinics);
 const campaign = new Campaign(world, { speed: Number(env.SPEED ?? 1) });
 campaign.zipLookup = loadZcta();
+// DEMO_LINE=on: judges dial the Twilio number (its voice webhook is PUBLIC_URL/voice) and play a role.
+if ((env.DEMO_LINE ?? "").toLowerCase() === "on") console.log(`Demo line on: ${campaign.seedDemoChairs()} clinics have confirmed chairs; point the number's voice webhook at ${(env.PUBLIC_URL ?? "").replace(/\/$/, "")}/voice`);
 
 // Demo phones: DEMO_PATIENT_PHONE plays the first patient, DEMO_CLINIC_PHONE plays the nearest open clinic.
 const phonebook: Record<string, string> = {};
