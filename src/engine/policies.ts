@@ -123,7 +123,7 @@ const sameChainArm: Arm = {
 };
 
 // ---------- B3: the chatbot plan ----------
-function triageOrder(w: World): Patient[] {
+export function triageOrder(w: World): Patient[] {
   return [...w.patients].sort((a, b) => {
     const da = deadlineDay(a.lastTreatmentDay) - deadlineDay(b.lastTreatmentDay);
     if (da !== 0) return da;

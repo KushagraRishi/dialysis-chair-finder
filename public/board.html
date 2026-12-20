@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialysis Chair Finder: live board</title>
+<style>
+  :root { --cream:#FFF8EE; --orange:#F28C28; --deep:#B54708; --plum:#7B3F6E; --apricot:#FFE8CC; --ink:#3A2418; --grey:#7A6A5E; --danger:#B42318; --dangerbg:#FDE7E5; --line:#EAD9C4; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:15px/1.45 Verdana, Geneva, sans-serif; }
+  header { padding:18px 28px 10px; display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; border-bottom:4px solid var(--orange); background:#fff; }
+  h1 { font:bold 26px "Trebuchet MS", sans-serif; margin:0; }
+  h2 { font:bold 17px "Trebuchet MS", sans-serif; margin:0 0 10px; }
+  .sub { color:var(--grey); }
+  main { display:grid; grid-template-columns: 1.15fr 1fr; gap:18px; padding:18px 28px 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .tiles { display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; grid-column: 1 / -1; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; border-top:5px solid var(--line); }
+  .tile b { display:block; font:bold 30px "Trebuchet MS", sans-serif; font-variant-numeric: tabular-nums; }
+  .tile span { color:var(--grey); font-size:13px; }
+  .tile.placed { border-top-color:var(--orange); } .tile.placed b { color:var(--deep); }
+  .tile.held { border-top-color:var(--plum); } .tile.held b { color:var(--plum); }
+  .tile.danger { border-top-color:var(--danger); } .tile.danger b { color:var(--danger); }
+  .dots { display:flex; flex-wrap:wrap; gap:3px; }
+  .dot { width:11px; height:11px; border-radius:3px; background:var(--line); }
+  .dot.calling { background:#FFC98F; } .dot.held { background:var(--plum); } .dot.offered { background:#F7B267; }
+  .dot.placed { background:var(--orange); } .dot.danger { background:var(--danger); } .dot.handed { background:#C9A98A; } .dot.unreached { background:#6B5A4E; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; color:var(--grey); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  #feed { height:420px; overflow:auto; font-size:13.5px; }
+  .ev { padding:5px 0; border-bottom:1px dashed var(--line); }
+  .ev .who { color:var(--grey); font-size:12px; margin-right:6px; }
+  .ev.say .t { color:var(--deep); } .ev.hear .t { color:var(--ink); font-style:italic; }
+  .ev.danger { background:var(--dangerbg); } .ev.danger .t { color:var(--danger); font-weight:bold; }
+  svg { width:100%; height:300px; background:var(--apricot); border-radius:10px; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  button { font:bold 14px "Trebuchet MS", sans-serif; background:var(--ink); color:#fff; border:0; border-radius:10px; padding:9px 14px; cursor:pointer; }
+  button.alt { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+  input { font:14px Verdana, sans-serif; padding:8px 10px; border:1px solid var(--line); border-radius:10px; width:150px; }
+  #msg { color:var(--grey); font-size:13px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(3, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dialysis Chair Finder</h1>
+  <span class="sub" id="event">Loading scenario...</span>
+  <span class="sub" id="clock"></span>
+</header>
+<main>
+  <section class="tiles" aria-label="Totals">
+    <div class="tile placed"><b id="n-placed">0</b><span>chair confirmed</span></div>
+    <div class="tile held"><b id="n-held">0</b><span>held for call back</span></div>
+    <div class="tile"><b id="n-calling">0</b><span>on a call now</span></div>
+    <div class="tile"><b id="n-waiting">0</b><span>not called yet</span></div>
+    <div class="tile danger"><b id="n-danger">0</b><span>sent to 911 or a person</span></div>
+    <div class="tile"><b id="n-clinics">0</b><span>clinics confirmed chairs</span></div>
+  </section>
+  <section class="card">
+    <h2>Every patient of the closed clinics</h2>
+    <div class="dots" id="dots" role="img" aria-label="One square per patient, colored by status"></div>
+    <div class="legend">
+      <span><i style="background:var(--line)"></i>not called yet</span><span><i style="background:#FFC98F"></i>on a call</span>
+      <span><i style="background:var(--plum)"></i>held, not due yet</span><span><i style="background:#F7B267"></i>chair offered</span>
+      <span><i style="background:var(--orange)"></i>chair confirmed</span><span><i style="background:var(--danger)"></i>danger, sent to 911</span>
+      <span><i style="background:#C9A98A"></i>handed to a person</span><span><i style="background:#6B5A4E"></i>unreached</span>
+    </div>
+    <h2 style="margin-top:18px">Clinics</h2>
+    <svg id="map" viewBox="0 0 600 300" role="img" aria-label="Map of closed clinics and open clinics"></svg>
+    <div class="legend"><span>&#10006; closed clinic</span><span><i style="background:#C9B8A6;border-radius:50%"></i>open, not confirmed yet</span><span><i style="background:var(--orange);border-radius:50%"></i>confirmed extra chairs</span></div>
+    <div class="controls">
+      <input id="token" type="password" placeholder="Board token" aria-label="Board token">
+      <button id="drill">Start drill</button>
+      <button class="alt" id="callp">Call demo patient</button>
+      <button class="alt" id="callc">Call demo clinic</button>
+      <span id="msg"></span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>What is being said</h2>
+    <div id="feed" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let st = { patients: [], clinics: [], closed: [] };
+const pIndex = new Map(), cIndex = new Map();
+const cls = (s) => (s || "waiting").replace("handed off", "handed").replace(" ", "-");
+function fmtMin(m) { const d = Math.floor(m / 1440), r = Math.floor(m % 1440); return `Day ${d}, ${String(Math.floor(r/60)).padStart(2,"0")}:${String(r%60).padStart(2,"0")}`; }
+function counts() {
+  const c = {}; for (const p of st.patients) c[p.status] = (c[p.status] || 0) + 1;
+  $("n-placed").textContent = c.placed || 0; $("n-held").textContent = (c.held || 0) + (c.offered || 0);
+  $("n-calling").textContent = c.calling || 0; $("n-waiting").textContent = c.waiting || 0;
+  $("n-danger").textContent = (c.danger || 0) + (c["handed off"] || 0);
+  $("n-clinics").textContent = st.clinics.filter((k) => k.status === "confirmed").length;
+}
+function drawDots() {
+  const box = $("dots"); box.innerHTML = "";
+  for (const p of st.patients) { const d = document.createElement("div"); d.className = "dot " + cls(p.status); d.title = `${p.name}: ${p.status}`; pIndex.set(p.id, d); box.appendChild(d); }
+}
+function drawMap() {
+  const all = [...st.clinics, ...st.closed]; if (!all.length) return;
+  const lats = all.map((c) => c.lat), lons = all.map((c) => c.lon);
+  const [a, b, c, d] = [Math.min(...lats), Math.max(...lats), Math.min(...lons), Math.max(...lons)];
+  const x = (lon) => 20 + (560 * (lon - c)) / Math.max(1e-6, d - c), y = (lat) => 280 - (260 * (lat - a)) / Math.max(1e-6, b - a);
+  let s = "";
+  for (const k of st.clinics) s += `<circle id="c-${k.ccn}" cx="${x(k.lon).toFixed(1)}" cy="${y(k.lat).toFixed(1)}" r="5" fill="${k.status === "confirmed" ? "#F28C28" : "#C9B8A6"}" stroke="#fff"><title>${k.name}, ${k.city}</title></circle>`;
+  for (const k of st.closed) { const X = x(k.lon), Y = y(k.lat); s += `<g stroke="#B42318" stroke-width="3"><line x1="${X-6}" y1="${Y-6}" x2="${X+6}" y2="${Y+6}"/><line x1="${X+6}" y1="${Y-6}" x2="${X-6}" y2="${Y+6}"/><title>Closed: ${k.name}</title></g>`; }
+  $("map").innerHTML = s;
+}
+function addFeed(e) {
+  if (e.kind === "patient" || e.kind === "clinic") {
+    if (!/danger|placed|confirmed|handed|unreached/.test(e.text)) return;
+  }
+  const div = document.createElement("div");
+  const danger = /danger|9 1 1/.test(e.text);
+  div.className = "ev " + e.kind + (danger ? " danger" : "");
+  const label = e.kind === "say" ? "agent" : e.kind === "hear" ? "caller" : e.kind;
+  div.innerHTML = `<span class="who">${fmtMin(e.at)} &middot; ${label} &middot; ${e.id}</span><span class="t"></span>`;
+  div.querySelector(".t").textContent = e.text;
+  const feed = $("feed"); feed.prepend(div); while (feed.children.length > 250) feed.lastChild.remove();
+}
+async function load() {
+  st = await (await fetch("/api/state")).json();
+  $("event").textContent = `${st.summary.world.event}: ${st.summary.world.closed} clinics closed, ${st.summary.world.open} open nearby, ${st.summary.world.patients} patients to place`;
+  $("clock").textContent = fmtMin(st.summary.now);
+  drawDots(); drawMap(); counts(); st.log.forEach(addFeed);
+}
+function listen() {
+  const es = new EventSource("/events");
+  es.onmessage = (m) => {
+    const e = JSON.parse(m.data); if (e.kind === "hello") return;
+    $("clock").textContent = fmtMin(e.at);
+    if (e.kind === "patient") { const p = st.patients.find((x) => x.id === e.id); if (p) { p.status = e.text.split(":")[0]; const d = pIndex.get(e.id); if (d) d.className = "dot " + cls(p.status); } counts(); }
+    if (e.kind === "clinic") { const k = st.clinics.find((x) => x.ccn === e.id); if (k) { k.status = e.text.split(":")[0]; const el = document.getElementById("c-" + e.id); if (el) el.setAttribute("fill", k.status === "confirmed" ? "#F28C28" : "#C9B8A6"); } counts(); }
+    addFeed(e);
+  };
+}
+async function post(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json", "x-board-token": $("token").value }, body: JSON.stringify(body) });
+  $("msg").textContent = r.ok ? "Started." : await r.text();
+}
+$("drill").onclick = () => post("/api/drill", { speed: 60, lines: 30 });
+$("callp").onclick = () => post("/api/call", { kind: "patient", id: st.patients[0].id });
+$("callc").onclick = () => post("/api/call", { kind: "clinic", id: st.clinics[0].ccn });
+load().then(listen);
+</script>
+</body>
+</html>
