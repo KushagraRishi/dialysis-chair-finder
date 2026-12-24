@@ -1,31 +1,33 @@
 # Dialysis Chair Finder
 
-**A phone agent that finds dialysis patients a confirmed chair at an open clinic when a disaster closes theirs.**
+**When a storm closes a dialysis clinic, this phone agent calls the open clinics, finds out who has free chairs, and gets each patient one they can reach.**
 
 Built on Twilio Voice and ConversationRelay for the Twilio Voice AI Hackathon 2026 (Track 1).
 
 ## The problem
 
-People on dialysis need treatment about three times a week. When a hurricane, flood or freeze closes their clinic, someone has to phone every patient and every open clinic by hand to find free chairs. That takes days, and missed sessions hurt people.
+Donna Thomas lives in Austin. In the February 2021 freeze her power went out, and the roads were ice, so she couldn't get to her dialysis center even though it was open. She went five days without dialysis ([KUT](https://www.kut.org/health/2022-11-17/texas-dialysis-patients-hope-new-state-law-keeps-centers-open-during-major-weather-events)).
+
+People on dialysis go about three times a week. When a storm closes their clinic, staff have to phone the patients and the open clinics by hand.
 
 - After Hurricane Sandy, 26.3% of 357 patients surveyed missed at least one session, and 66.1% were treated at a clinic that was not their own ([Murakami 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4527030)).
 - After Hurricane Katrina, 44% of 386 patients missed at least one session ([Anderson 2009](https://pubmed.ncbi.nlm.nih.gov/19212421/)).
 - Patients who got dialysis early, before Sandy hit, had 28% lower odds of dying within 30 days ([Lurie 2015, via ASPR TRACIE](https://asprtracie.hhs.gov/technical-resources/resource/6620/early-dialysis-and-adverse-outcomes-after-hurricane-sandy)).
 
-Today the default is "go to the nearest open clinic". Nobody checks whether that clinic has room.
+What patients hear today is "go to the nearest open clinic". Nobody checks if it has room.
 
 ## What it does
 
 1. **Calls every open clinic nearby** and asks how many extra patients it can take on each shift, and whether it can add a late shift. It reads the numbers back, and stores them only after the clinic says yes.
-2. **Calls every patient of the closed clinics at once**, landlines too. It asks a safety question first, then where they are now, and how they can travel.
-3. **Matches patients to confirmed chairs with fixed rules**: most overdue first, never more patients than a clinic confirmed, and only clinics the patient can reach. If needed, it books a ride. Patients who are not due yet are held, so the chairs go to the people who need them first.
+2. **Calls the patients of the closed clinics**, landlines too. It asks if they're safe first, then where they are and how they can get to dialysis.
+3. **Matches patients to confirmed chairs with fixed rules.** The most overdue go first, no clinic gets more patients than it said yes to, and nobody is sent somewhere they can't reach. Patients who aren't due yet wait a bit, so somebody who is can go first. It counts ride seats too, but no ride company is connected yet.
 4. **Tells each patient their clinic and time**, on that call or on a call back.
 
-Anything it cannot handle goes to a person. If a patient says "chest pain", "can't breathe" or another danger word at any point, it stops and tells them to call 911.
+Anything it can't handle goes to a person. If you say "chest pain", "can't breathe" or another danger word at any point, it stops and tells you to call 911.
 
 A language model never decides who gets a chair. Twilio turns speech into text and text into speech, and the rules in `src/engine` decide.
 
-**Claude as a second ear.** Fixed parsers read most answers ("my son drives me", "four, two and six"). When they cannot read a free answer, such as "Earl from church picks me up" or "a handful first thing and a bunch late in the day", Claude (`claude-opus-5-5` at low effort, with a JSON schema) turns it into one field: a ride type or a shift count. It never sees the chair ledger, returns nothing when unsure, and a slow or failed reply only makes the agent ask again. Clinic numbers are still read back and stored only after the nurse says yes. It is on when an Anthropic credential is set (`ANTHROPIC_API_KEY`, or `ant auth login` plus `CLAUDE_HELPER=on`) and off with `CLAUDE_HELPER=off`. Code: `src/voice/llm.ts`; tests: `test/llm.test.ts`.
+**Where Claude helps.** Fixed parsers read most answers ("my son drives me", "four, two and six"). When they can't read one, such as "Earl from church picks me up" or "a handful first thing and a bunch late in the day", Claude (`claude-opus-5-5` at low effort, with a JSON schema) turns it into one field: a ride type or a shift count. It never sees the chair ledger, returns nothing when unsure, and a slow or failed reply only makes the agent ask again. Clinic numbers are still read back and stored only after the nurse says yes. It is on when an Anthropic credential is set (`ANTHROPIC_API_KEY`, or `ant auth login` plus `CLAUDE_HELPER=on`) and off with `CLAUDE_HELPER=off`. Code: `src/voice/llm.ts`; tests: `test/llm.test.ts`.
 
 **Twilio parts used:** outbound Voice calls with answering machine detection and status callbacks, TwiML `<Connect><ConversationRelay>`, the ConversationRelay WebSocket (speech, keypad digits and interruptions), `<Dial>` to transfer to a person, and request signature checks on every webhook. **AI model:** Claude, through the Anthropic SDK, for free answers the rules miss.
 

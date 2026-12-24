@@ -24,11 +24,11 @@ These are assumptions. Each is a number in `scenarios/spec.json` or `src/sim/`, 
 | Agent calling | 1 new call per second, 30 at once | `src/sim/simulate.ts` |
 | Unreached patients who find care alone | half go to the nearest open clinic on their usual day | `selfDirectProb` |
 
-The simulation does not model: clinics that run out of supplies or staff mid-week, power coming back, patients who move twice, roads that are closed, or a van service's real routes (rides are a count per day).
+The simulation does not model: clinics that run out of supplies or staff mid-week, power coming back, patients who move twice, roads that are closed, or a van service's real routes (rides are a count per day). No ride company is connected, so when the agent says a ride is booked, it has only counted a seat.
 
 ## What is not tested yet
 - **No real patients or clinics were called.** Every patient is made up, and so is every phone answer in the test. No health data is used anywhere.
-- **Live Twilio calls** are built (TwiML, ConversationRelay socket, outbound calls with answering machine detection, status callbacks, transfer to a person), but the first live call on a real Twilio account has not been made yet.
+- **Live Twilio calls** are built (TwiML, ConversationRelay socket, outbound calls with answering machine detection, status callbacks, transfer to a person), but the first live call on a real Twilio account has not been made yet. Real calls start one at a time from the board; the 30 at once is in the test and the drill.
 - **Speech understanding** is English only and rule based (with keypad fallback and a read back before anything is stored). Spanish and other languages are not built.
 - **The chair ledger trusts the clinic's word.** If a clinic says 6 chairs and can only run 4, the ledger cannot know.
 
